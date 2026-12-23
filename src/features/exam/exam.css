@@ -1,0 +1,153 @@
+/* 科场。前缀 ex-。纸面色走 --p 系变量，殿试与状元换成磁青泥金 */
+.ex { --p: var(--silk-lt); --fg: var(--ink); --fg2: var(--ink-2); --line: var(--silk-dk); --rule: color-mix(in srgb, var(--cinnabar) 55%, var(--silk-lt)); --mark: var(--cinnabar); --act: var(--azurite); --on-act: var(--silk-lt); min-height: 100dvh; padding: 40px clamp(20px, 4.5vw, 72px) 72px }
+.ex.night { background: var(--night) }
+.ex.night, .ex .night { --p: var(--night-2); --fg: var(--silk-lt); --fg2: var(--silk); --line: color-mix(in srgb, var(--gold) 60%, var(--night)); --rule: var(--gold); --mark: color-mix(in srgb, var(--cinnabar) 36%, var(--gold-lt)); --act: var(--gold-lt); --on-act: var(--night) }
+.ex.night { color: var(--fg) }
+.ex h1, .ex h2, .ex h3 { font-family: var(--display); font-weight: 400; line-height: 1.3; text-wrap: balance }
+.ex .btn { display: inline-block; text-align: center }
+.ex.night .btn { background: var(--gold-lt); color: var(--night) } .ex.night .btn:hover { background: var(--silk-lt) }
+.ex.night .btn.ghost { background: none; color: var(--gold-lt); box-shadow: inset 0 0 0 1.5px var(--gold) } .ex.night .btn.ghost:hover { background: var(--night-2) }
+.ex.night :focus-visible { outline-color: var(--gold-lt) }
+.ex-a { border-bottom: 1px solid var(--rule) } .ex-a:hover { color: var(--mark) }
+.ex-quiet { font-size: var(--t-s); color: var(--fg2); border-bottom: 1px solid var(--line); line-height: 1.6 } .ex-quiet:hover { color: var(--mark) } .ex-quiet[aria-pressed=true] { color: var(--mark) }
+.ex-row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center }
+.ex-small { font-size: var(--t-xs); color: var(--fg2) }
+.ex-back { display: inline-block; font-size: var(--t-s); color: var(--fg2); border-bottom: 1px solid var(--line); margin-bottom: 18px }
+
+/* 大厅 */
+.ex-hall { max-width: 1240px; margin: 0 auto }
+.ex-gate { display: grid; grid-template-columns: minmax(240px, 330px) 1fr; gap: 56px; align-items: stretch }
+.ex-gate-t { display: flex; flex-direction: column } .ex-now { margin-top: auto; padding-top: 28px } .ex-now h2 { font-size: var(--t-xl) } .ex-now .btn { margin-top: 16px } .ex-now p + p, .ex-now .btn + p { margin-top: 10px; font-size: var(--t-s) } .ex-shut { color: var(--cinnabar) }
+.ex-gate h1 { font-size: var(--t-3xl); line-height: 1.1; margin-bottom: 18px }
+.ex-open { margin-top: 26px } .ex-open h2 { font-size: var(--t-l); color: var(--cinnabar) }
+.ex-open a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 1.5 } .ex-open a b { font: 400 var(--t-l) var(--display); display: block } .ex-open a span { font-size: var(--t-s); color: var(--fg2) } .ex-open a:hover b { color: var(--cinnabar) }
+.ex-steps { display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; border-bottom: 3px solid var(--ink); gap: 8px }
+.ex-steps button { position: relative; height: calc(206px + var(--s) * 34px); display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 26px 0 16px; background: var(--p); color: var(--fg); transition: height .25s, background .25s; border: solid var(--rule); border-width: 1px 1px 0; outline: 1px solid var(--rule); outline-offset: -6px }
+.ex-steps button:focus-visible { outline: 2px solid var(--cinnabar); outline-offset: 3px; z-index: 1 }
+.ex-steps b { font: 400 34px/1.1 var(--display); writing-mode: vertical-rl; letter-spacing: .1em } .ex-steps small { font-size: var(--t-s); margin-top: auto; color: var(--fg2) }
+.ex-steps .far:not(.night) { background: none; --rule: var(--silk-dk) } .ex-steps .far.night { --p: var(--night) }
+.ex-steps .night b { color: var(--gold-lt) }
+.ex-steps [aria-selected=true] { height: calc(222px + var(--s) * 34px) } .ex-steps .far:not(.night)[aria-selected=true] { background: color-mix(in srgb, var(--silk-lt) 55%, var(--silk)) }
+.ex-steps span { display: flex; flex-direction: row-reverse; gap: 6px } .ex-steps em { font: 400 var(--t-s)/1.3 var(--kai); writing-mode: vertical-rl; letter-spacing: .12em; color: var(--fg2); padding-top: 4px }
+.ex-steps i { position: absolute; right: 12px; bottom: 50px; width: 38px; height: 38px; display: grid; place-items: center; font: 400 22px/1 var(--display); color: var(--mark); border: 2px solid; border-radius: 50%; transform: rotate(-9deg) }
+.ex-level { padding: 22px 0 44px; font-size: var(--t-s) } .ex-level dl { display: grid; grid-template-columns: 1.5fr .7fr 1.4fr 1.2fr .9fr; gap: 0 28px } .ex-level dt { color: var(--fg2); font-size: var(--t-xs) }
+.ex-truth { margin-top: 14px; line-height: 1.9 } .ex-truth b { font: 400 var(--t-m) var(--display); margin-right: 14px }
+.ex-desks { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink) }
+.ex-desks a { padding: 24px 24px 28px; border-left: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; align-content: start } .ex-desks a:first-child { border: 0; padding-left: 0 }
+.ex-desks h2 { font-size: 24px; grid-column: 1 / -1 } .ex-desks b { font: 400 var(--t-2xl)/1.1 var(--display); color: var(--azurite) } .ex-desks p { font-size: var(--t-s); line-height: 1.65; color: var(--fg2) } .ex-desks a:hover h2 { color: var(--cinnabar) }
+.ex-eras { border-top: 1px solid var(--ink); padding-top: 26px } .ex-eras h2 { font-size: 24px } .ex-eras > p { font-size: var(--t-s); color: var(--fg2) }
+.ex-eras ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 34px; margin-top: 10px } .ex-eras li a { display: block; padding: 8px 0; font: 400 var(--t-l)/1.4 var(--display) } .ex-eras small { display: block; font: 450 var(--t-xs)/1.5 var(--body); color: var(--fg2) } .ex-eras a:hover, .ex-eras .pass { color: var(--malachite) }
+
+/* 考引 */
+.ex-ticket { max-width: 980px; margin: 0 auto; padding-top: 4vh; display: grid; grid-template-columns: 1fr auto; gap: 72px; align-items: start }
+.ex-ticket h1 { font-size: var(--t-2xl); margin-bottom: 10px } .ex-ticket .ex-row { margin-top: 24px } .ex-ticket p + p { margin-top: 8px }
+.ex-ticket form > label { display: flex; align-items: baseline; gap: 18px; margin-top: 18px; border-bottom: 1px solid var(--fg2) }
+.ex-ticket form > label:focus-within { border-color: var(--mark); box-shadow: 0 1px 0 var(--mark) }
+.ex-ticket label input:not([type=radio]) { flex: 1; min-width: 0; background: none; border: 0; outline: 0; padding: 8px 0; font: 400 var(--t-l) var(--kai) } .ex-ticket input::placeholder { color: var(--fg2); font-size: var(--t-s); opacity: 1 }
+.ex-ticket fieldset { border: 0; padding: 0; margin: 20px 0 26px; display: flex; flex-wrap: wrap; gap: 4px 20px } .ex-ticket legend { float: left; margin-right: 18px } .ex-ticket fieldset label { display: flex; align-items: center; gap: 6px; min-height: 36px } .ex-ticket input[type=radio] { accent-color: var(--cinnabar) }
+.ex-ticket .ex-small { margin-top: 16px }
+.ex-pass { position: relative; writing-mode: vertical-rl; width: 330px; height: 470px; padding: 34px 30px; background: var(--p); color: var(--fg); outline: 3px double var(--rule); outline-offset: -14px; font-size: var(--t-s); line-height: 2.9 }
+.ex-pass p + p { margin: 0 } .ex-pass .big { font: 400 32px/1.9 var(--display); letter-spacing: .14em } .ex-pass b { font: 400 25px/1 var(--kai); margin-top: 16px }
+.ex-pass i { position: absolute; left: 34px; bottom: 34px; writing-mode: horizontal-tb; font: 400 20px/1.2 var(--display); color: var(--mark); border: 2px solid; padding: 6px 8px; transform: rotate(-5deg); letter-spacing: .1em }
+
+/* 答卷 */
+.ex-run { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 316px; gap: 0 44px; align-items: start }
+.ex-run.exam { grid-template-columns: minmax(0, 1fr) 300px; gap: 0 40px } .ex-leaf { display: flex } .ex-leaf .ex-paper { flex: 1; min-width: 0 }
+.ex-paper { background: var(--p); color: var(--fg); padding: 26px clamp(22px, 3.4vw, 48px) 30px; min-height: min(720px, 82dvh); display: flex; flex-direction: column; position: relative; outline: 1px solid var(--rule); outline-offset: -8px }
+.ex-seal { flex: none; width: 54px; writing-mode: vertical-rl; display: flex; justify-content: space-between; align-items: center; padding: 40px 0; font: 400 20px/1 var(--display); letter-spacing: .3em; background: var(--silk-dk); color: var(--ink); border-right: 2px dashed var(--ink-2) }
+.night .ex-seal { background: var(--gold); color: var(--night); border-color: var(--night) } .ex-seal span + span { font: 400 16px/1 var(--kai); letter-spacing: .16em }
+.ex-bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 22px; font-size: var(--t-s); color: var(--fg2); line-height: 1.6 } .ex-bar-t { font: 400 var(--t-l) var(--display); color: var(--fg) } .ex-bar > :nth-child(3) { margin-left: auto }
+.ex-clock.hot { color: var(--mark) }
+.ex-incense { position: relative; height: 3px; margin: 12px 0 0; background: color-mix(in srgb, var(--line) 45%, transparent) } .ex-incense i { display: block; height: 100%; background: var(--ochre); transform-origin: left } .night .ex-incense i { background: var(--gold) } .ex-incense b { position: absolute; top: -2px; width: 7px; height: 7px; margin-left: -4px; border-radius: 50%; background: var(--cinnabar) }
+.ex-dots { list-style: none; padding: 0; display: flex; gap: 5px; margin-top: 12px } .ex-dots li { flex: 1; max-width: 44px; height: 5px; background: color-mix(in srgb, var(--line) 55%, transparent) } .ex-dots .ok { background: var(--malachite) } .ex-dots .no { background: var(--cinnabar) } .ex-dots .cur { box-shadow: 0 3px 0 var(--fg) }
+.ex-q { position: relative; margin-top: 30px; flex: 1 }
+.ex-why { font-size: var(--t-s); color: var(--mark); margin-bottom: 6px }
+.ex-kind { font-size: var(--t-s); color: var(--fg2) } .ex-paper h2 { font: 500 22px/1.75 var(--body); margin: 4px 0 20px; padding-right: 74px; outline: 0; text-wrap: pretty }
+.ex-hint { font-size: var(--t-xs); line-height: 1.7; color: var(--fg2); margin-top: 16px } .ex-gone { margin: 60px 0 }
+.ex-verdict { position: absolute; right: -8px; top: -26px; width: 88px; height: 88px; pointer-events: none; opacity: .82; fill: none; stroke: var(--mark); stroke-width: 6; stroke-linecap: round } .ex-verdict.no { width: 74px; height: 74px }
+.ex-verdict path, .ex-ring path { stroke-dasharray: 1; animation: ex-ink .5s ease-out both } .ex-verdict path + path { animation-delay: .22s }
+@keyframes ex-ink { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+
+.ex-opts { display: grid; gap: 4px }
+.ex-opt { display: flex; gap: 14px; align-items: baseline; text-align: left; padding: 10px 12px 10px 6px; border-bottom: 1px solid var(--line); line-height: 1.75; transition: background .15s } .ex-opt:last-child { border-bottom-color: transparent }
+.ex-num { position: relative; flex: none; width: 32px; height: 32px; display: inline-grid; place-items: center; font: 400 19px/1 var(--display); border-radius: 50%; align-self: flex-start } .ex-num.sq { border-radius: 3px }
+.ex-opt-t { flex: 1; min-width: 0 }
+.ex-opt:not([aria-disabled=true]):hover { background: color-mix(in srgb, var(--line) 22%, transparent) }
+.ex-opt.on .ex-num { background: var(--act); color: var(--on-act) } .ex-opt.on:not(.wrong) .ex-opt-t { font-weight: 650 }
+.ex-opt[aria-disabled=true] { cursor: default } .ex-judge { grid-template-columns: 1fr 1fr; gap: 16px } .ex-judge .ex-opt { border: 1px solid var(--line); padding: 20px; font: 400 28px/1.2 var(--display); align-items: center } .ex-judge .ex-opt.on { border-color: var(--act); box-shadow: inset 0 0 0 1px var(--act) } .ex-judge .ex-num { align-self: center } .ex-judge .ex-opt:not(.hit, .miss, .wrong) .ex-num { width: 20px; height: 20px; margin: 6px; border: 2px solid var(--fg2) } .ex-judge .ex-opt.on:not(.hit, .miss, .wrong) .ex-num { border-color: var(--act) }
+.ex-ring { position: absolute; inset: -6px; width: 44px; height: 44px; fill: none; stroke: var(--mark); stroke-width: 3; stroke-linecap: round }
+.ex .hit .ex-num, .ex .wrong .ex-num, .ex .miss .ex-num { background: none; color: inherit } .ex :is(.ex-opt, li).wrong .ex-num { color: transparent } .ex .ex-judge .ex-opt .ex-opt-t { text-emphasis: none; text-decoration: none; line-height: 1.2 }
+.ex-opt.hit .ex-opt-t, .ex-opt.miss .ex-opt-t { text-emphasis: open circle var(--mark); text-emphasis-position: under right; line-height: 2.1 } .ex-opt.miss .ex-opt-t { text-emphasis-style: filled sesame }
+.ex-opt.wrong .ex-opt-t { text-decoration: line-through 2px var(--mark) }
+.ex-say { flex: none; font: 400 var(--t-s) var(--kai); color: var(--mark) }
+
+.ex-axis { font-size: var(--t-xs); color: var(--fg2); padding-left: 9px } .ex-order ol { list-style: none; padding: 0; border: solid var(--line); border-width: 1px 0 }
+.ex-order li { display: flex; align-items: center; gap: 12px; padding: 9px 6px; background: var(--p); border-bottom: 1px solid var(--line); min-height: 54px; cursor: grab; user-select: none } .ex-order li .ex-num { align-self: center } .ex-order li:last-child { border-bottom: 0 }
+.ex-order li.hit, .ex-order li.wrong { cursor: default; user-select: auto } .ex-order li:not(.drag) { transition: transform .16s } .ex-order ol:not(:has(.drag)) li { transition: none }
+.ex-order .held { box-shadow: inset 0 0 0 2px var(--act) } .ex-order .drag { position: relative; z-index: 2; cursor: grabbing; box-shadow: 0 0 0 2px var(--act) }
+.ex-order [data-by] { width: 40px; height: 40px; display: grid; place-items: center; color: var(--fg2) } .ex-order [data-by]:hover { color: var(--mark) } .ex-order [data-by]:disabled { opacity: .25; cursor: default }
+.ex-grip { width: 34px; height: 40px; display: grid; gap: 4px; align-content: center; padding: 0 8px; touch-action: none } .ex-grip i { height: 2px; background: var(--fg2) }
+
+.ex-match { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(54px, 13vw, 130px) } .ex-match > div { display: flex; flex-direction: column; gap: 12px; justify-content: space-around }
+.ex-end { position: relative; display: flex; align-items: center; gap: 8px; text-align: left; line-height: 1.5; padding: 10px 14px 10px 6px; border: 1px solid var(--line); min-height: 54px; user-select: none } .ex-end.r { padding: 10px 8px 10px 14px }
+.ex-end:not([aria-disabled=true]):hover, .ex-end.open { border-color: var(--act) } .ex-end.sel { border-color: var(--act); box-shadow: inset 0 0 0 1px var(--act) } .ex-end.sel .ex-num { background: var(--act); color: var(--on-act) } .ex-end[aria-disabled=true] { cursor: default }
+.ex-knob { position: absolute; top: 50%; right: -16px; width: 32px; height: 32px; margin-top: -16px; display: grid; place-items: center; touch-action: none; z-index: 2 } .ex-end.r .ex-knob { right: auto; left: -16px } .ex-knob::after { content: ''; width: 11px; height: 11px; border-radius: 50%; background: var(--p); border: 2px solid var(--fg2) } .ex-end.used .ex-knob::after, .ex-end.sel .ex-knob::after { background: var(--act); border-color: var(--act) }
+.ex-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; fill: none; stroke: var(--act); stroke-width: 3; stroke-linecap: round } .ex-lines .bad { stroke: var(--fg2); stroke-width: 2; stroke-dasharray: .02 .03 } .ex-lines .fix { stroke: var(--mark); stroke-dasharray: 1; animation: ex-ink .6s .2s ease-out both } .ex-lines .pull { stroke-dasharray: none; opacity: .6 }
+
+.ex-passage { padding: 4px 0 14px 22px; margin: 8px 0 10px; border-left: 3px double var(--rule) } .ex-passage blockquote { font: 400 21px/2 var(--kai) } .ex-passage figcaption { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; font-size: var(--t-s); color: var(--fg2) }
+.ex-act { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; margin-top: 30px } .ex-main { margin-left: auto; min-width: 128px }
+
+/* 批注与答题卡 */
+.ex-margin { font-size: var(--t-s); line-height: 1.9; padding-top: 14px } .ex.night .ex-margin { color: var(--fg) }
+.ex-remark { font: 400 30px/1.3 var(--kai); color: var(--mark); transform: rotate(-2deg); transform-origin: left; margin-bottom: 14px } .ex:not(.night) .ex-margin .ex-remark { color: var(--cinnabar) }
+.ex-note { animation: ex-in .4s .15s ease-out both } @keyframes ex-in { from { opacity: 0; transform: translateY(8px) } }
+.ex-margin h3 { font-size: 19px; margin: 24px 0 8px }
+.ex-river { background: var(--night); color: var(--silk-lt); padding: 14px 16px 16px; margin-bottom: 8px; line-height: 1.8 } .ex.night .ex-river { background: none; border: solid var(--gold); border-width: 1px 0 }
+.ex-river-ends { display: flex; align-items: center; gap: 10px; font: 400 17px/1.4 var(--display); color: var(--gold-lt); margin-bottom: 6px } .ex-river-ends a { max-width: 42% } .ex-river-ends a:hover { text-decoration: underline; text-underline-offset: 4px } .ex-river svg { flex: 1; min-width: 24px; height: 14px; fill: none; stroke: var(--gold-lt); stroke-width: 2; stroke-dasharray: 6 4; animation: ex-flow 1.6s linear 3 } .ex-river path { vector-effect: non-scaling-stroke } @keyframes ex-flow { from { stroke-dashoffset: 40 } }
+.ex-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px } .ex-links a { border-bottom: 1px solid var(--mark) } .ex-links a:hover { color: var(--mark) }
+.ex-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 4px 0 18px; max-width: 300px } .ex-grid button { position: relative; aspect-ratio: 1; border: 1px solid var(--fg2); font-size: var(--t-xs); line-height: 1; font-variant-numeric: tabular-nums } .ex-grid .done { background: var(--fg2); color: var(--p) } .ex-grid .ok { background: var(--malachite); border-color: var(--malachite); color: var(--silk-lt) } .ex-grid .no { background: var(--cinnabar); border-color: var(--cinnabar); color: var(--silk-lt) } .ex-grid [aria-current] { outline: 2px solid var(--act); outline-offset: 2px } .ex-grid .doubt::after { content: ''; position: absolute; right: -4px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--cinnabar); border: 2px solid var(--silk) } .night .ex-grid .doubt::after { border-color: var(--night) }
+
+/* 弹层 */
+.ex-modal { margin: auto; border: 0; padding: 0; background: var(--silk-lt); color: var(--ink); width: min(520px, calc(100vw - 40px)); outline: 1px solid var(--cinnabar); outline-offset: -8px } .ex-modal::backdrop { background: color-mix(in srgb, var(--ink) 62%, transparent) } .ex-modal > div { padding: 34px 36px 32px } .ex-modal h2 { font: 400 var(--t-xl)/1.3 var(--display); margin-bottom: 8px; color: inherit } .ex-modal .ex-row { margin-top: 22px }
+.ex .ex-modal .btn { background: var(--ink); color: var(--silk-lt) } .ex .ex-modal .btn.ghost { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink) }
+.ex-big { width: max-content; max-width: min(1000px, calc(100vw - 32px)) } .ex-big > div { display: grid; gap: 20px; justify-items: end } .ex-scroll { writing-mode: vertical-rl; height: min(520px, 62dvh); max-width: 100%; overflow-x: auto; font: 400 32px/1.9 var(--kai); letter-spacing: .06em } .ex-big-from { font-size: var(--t-m); color: var(--ink-2); text-align: end }
+
+/* 拆弥封、放榜 */
+.ex-unseal { max-width: 560px; margin: 9vh auto 0; text-align: center } .ex-unseal h1 { font-size: var(--t-2xl); margin: 30px 0 8px } .ex-unseal .btn { margin-top: 24px }
+.ex-flap { margin: 0 auto; width: 128px; height: 250px; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: space-between; padding: 30px 0; line-height: 128px; background: var(--silk-dk); color: var(--ink); border: 2px dashed var(--ink-2); font: 400 26px/124px var(--display) } .ex-flap b { font: 400 18px/124px var(--kai) } .night .ex-flap { background: var(--gold); color: var(--night); border-color: var(--night) }
+.ex-result { max-width: 1180px; margin: 0 auto } .ex-board-wrap { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 1.5fr); gap: 18px 60px; align-items: center } .ex-board-t { grid-row: span 2 } .ex-board-t h1 { font-size: 56px; line-height: 1.2 } .ex-board-t .ex-row { margin-top: 24px } .ex-board-t p + p { margin-top: 10px }
+.on-night .ex-board-t h1 { color: var(--gold-lt) } .ex-score { font-size: var(--t-l); margin-top: 6px } .ex-score b { font: 400 var(--t-3xl)/1 var(--display); color: var(--mark) }
+.ex-board { writing-mode: vertical-rl; height: 440px; padding: 34px 36px; background: var(--p); color: var(--fg); outline: 1px solid var(--rule); outline-offset: -9px; animation: ex-roll .8s cubic-bezier(.3, .7, .2, 1) both; overflow-x: auto } @keyframes ex-roll { from { clip-path: inset(0 0 0 100%) } to { clip-path: inset(0) } }
+.ex-board h2 { font-size: 40px; line-height: 1.4; letter-spacing: .3em; color: var(--mark); margin-left: 14px } .ex-board p { border-right: 1px solid var(--rule); padding: 0 9px; line-height: 1.5; min-width: 46px } .ex-board b { font: 400 25px/1.5 var(--display); letter-spacing: .12em } .ex-board small { font: 400 var(--t-s)/1.5 var(--kai); margin-top: 14px; color: var(--fg2) }
+.ex-board .me { padding: 0 14px } .ex-board .me b { font-size: 46px; line-height: 1.3; color: var(--mark) } .ex-board .me small { color: var(--mark) } .night .ex-board { background: var(--night) } .night .ex-board b { color: var(--gold-lt) } .night .ex-board .me b { font-size: 60px } .night .ex-board :is(h2, .me b, .me small) { color: var(--gold-lt) }
+.ex-board.none { opacity: .75 } .ex-board.none p { width: 56px } .ex-cap { font-size: var(--t-s); color: var(--fg2) }
+.ex-ringboard { position: relative; width: min(470px, 100%); aspect-ratio: 1; margin: 0 auto; background: var(--p); outline: 1px solid var(--rule); outline-offset: -9px; animation: ex-in .5s both } .ex-ringboard span { position: absolute; transform: translate(-50%, -50%); font: 400 13px/1.05 var(--kai); width: 1.1em; text-align: center; color: var(--fg2); scale: .86 } .ex-ringboard .me { font: 400 26px/1.05 var(--display); color: var(--mark); background: var(--p); padding: 4px 2px; z-index: 1; scale: 1 } .ex-ringboard .mid { position: absolute; inset: 0; display: grid; place-items: center; font: 400 130px/1 var(--display); color: var(--mark) }
+.ex-examiners { font-size: var(--t-s); color: var(--fg2) } .ex-examiners span { display: block; font-size: 24px; letter-spacing: .1em; color: var(--mark) }
+
+/* 成绩单 */
+.ex-sheet { margin-top: 48px; background: var(--silk-lt); color: var(--ink); --fg: var(--ink); --fg2: var(--ink-2); --line: var(--silk-dk); --rule: color-mix(in srgb, var(--cinnabar) 55%, var(--silk-lt)); --mark: var(--cinnabar); padding: 34px clamp(22px, 3.4vw, 48px) 40px; outline: 1px solid var(--rule); outline-offset: -8px } .ex-sheet > h2 { font-size: var(--t-xl) } .ex-sheet-g { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 30px 48px; margin-top: 16px; font-size: var(--t-s) } .ex-sheet-g:has(> :only-child) { grid-template-columns: minmax(0, 720px) } .ex-sheet h3 { font-size: var(--t-l); margin-bottom: 4px }
+.ex-advice ol { list-style: none; padding: 0 } .ex-advice li { padding: 14px 0; border-bottom: 1px solid var(--line) } .ex-advice li:last-child { border: 0 } .ex-advice li > a { font: 400 var(--t-l)/1.4 var(--display) } .ex-advice li > a:hover { color: var(--mark) } .ex-advice .ex-row { margin-top: 6px }
+.ex-bars { list-style: none; padding: 0; margin-top: 12px } .ex-bars li { display: grid; grid-template-columns: 7.2em 1fr 4em; gap: 10px; align-items: center; line-height: 2.2 } .ex-bars li > i { height: 9px; background: color-mix(in srgb, var(--silk-dk) 38%, transparent) } .ex-bars i b { display: block; height: 100% } .ex-bars em { font-style: normal; font-variant-numeric: tabular-nums; text-align: right; font-size: var(--t-xs) } .ex-bars .nil { color: var(--ink-3) } .ex-bars:has(li:nth-child(6):last-child) li { grid-template-columns: 3em 1fr 4em }
+
+/* 书案 */
+.ex-desk { max-width: 1040px; margin: 0 auto } .ex-head h1 { font-size: var(--t-2xl) } .ex-head p { max-width: 40em; margin-top: 6px } .ex-head { margin-bottom: 26px } .ex-desk .ex-sheet { margin-top: 0 }
+.ex-filter { border-top: 1px solid var(--ink) } .ex-filter fieldset { border: 0; border-bottom: 1px solid var(--line); padding: 12px 0; display: flex; gap: 24px } .ex-filter legend { float: left; width: 4em; flex: none; font: 400 19px/38px var(--display) } .ex-filter fieldset > div { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 }
+.ex-filter button, .ex-tabs button:not(.btn) { padding: 0 13px; min-height: 38px; font-size: var(--t-s) } .ex-filter button:hover { background: color-mix(in srgb, var(--silk-lt) 50%, transparent) } .ex-filter button[aria-pressed=true] { background: var(--c, var(--ink)); color: var(--silk-lt) }
+.ex-go { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin: 28px 0 } .ex-empty { padding: 40px 0; border-top: 1px solid var(--ink) } .ex-empty .btn { margin-top: 18px }
+.ex-list { list-style: none; padding: 0; border-top: 1px solid var(--ink) } .ex-list li { padding: 12px 0; border-bottom: 1px solid var(--line); line-height: 1.7 } .ex-list small { color: var(--fg2); font-size: var(--t-s) } .ex-list button { text-align: left; display: block; line-height: 1.7 } .ex-list button:hover { color: var(--cinnabar) }
+.ex-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px } .ex-tabs button[aria-pressed=true] { background: var(--ink); color: var(--silk-lt) } .ex-tabs .btn { margin-left: auto } .ex-wrong h2 { font-size: 24px; margin: 26px 0 8px }
+
+@media (hover: none) { .ex-kb { display: none } }
+@media (max-width: 1100px) { .ex-run, .ex-run.exam { grid-template-columns: minmax(0, 1fr) } .ex-leaf { flex-direction: column } .ex-seal { width: auto; writing-mode: horizontal-tb; padding: 9px 18px; border-right: 0; border-bottom: 2px dashed var(--ink-2); font-size: 16px } .ex-seal span + span { font-size: 15px } .ex-paper { min-height: 0 } .ex-gate { grid-template-columns: 1fr; gap: 28px } .ex-gate-t { display: contents } .ex-now { padding: 0; margin: 0; order: 3 } .ex-steps { order: 2 } .ex-gate h1 { margin: 0 0 -14px } .ex-desks { grid-template-columns: 1fr 1fr } .ex-desks a:nth-child(odd) { border-left: 0; padding-left: 0 } .ex-desks a:nth-child(n+3) { border-top: 1px solid var(--line) } .ex-sheet-g { grid-template-columns: 1fr } .ex-ticket { grid-template-columns: 1fr; gap: 40px } }
+@media (max-width: 760px) {
+  .ex { padding: 22px 18px 40px } .ex:has(.ex-run) { padding: 0 0 24px } .ex.night { margin-bottom: -58px; padding-bottom: 98px } .ex-ringboard span:not(.me) { scale: .66 } .ex-margin { padding: 18px 18px 0 }
+  .ex-paper { padding: 16px 18px 18px; outline: 0 } .ex-q { margin-top: 18px } .ex-paper h2 { padding-right: 0; font-size: 19px; line-height: 1.7; margin-bottom: 12px } .ex-opt { padding: 9px 4px 9px 0; gap: 10px }
+  .ex-run { padding-bottom: 78px } .ex-act { position: fixed; inset: auto 0 58px; z-index: 5; margin: 0; padding: 10px 18px; background: var(--p); border-top: 1px solid var(--line); flex-wrap: nowrap } .ex-main { min-width: 104px } .ex-act .btn { padding: 13px 16px; white-space: nowrap }
+  .ex-verdict, .ex-verdict.no { width: 50px; height: 50px; top: -18px; right: 0; stroke-width: 9 } .ex-grid { grid-template-columns: repeat(8, 1fr); max-width: none }
+  .ex-passage { padding-left: 14px } .ex-passage blockquote { font-size: 19px; line-height: 1.9 } .ex-match { gap: 0 46px } .ex-end { font-size: var(--t-s); gap: 4px } .ex-end .ex-num { width: 24px; font-size: 16px }
+  .ex-order li { gap: 6px } .ex-judge .ex-opt { padding: 16px 12px }
+  .ex-steps { grid-template-columns: 1fr; border: 0; gap: 6px; justify-items: end } .ex-steps button { height: auto; flex-direction: row; padding: 15px 20px; border-width: 1px; width: calc(58% + var(--s) * 7%) } .ex-steps b { writing-mode: horizontal-tb; font-size: 24px; white-space: nowrap } .ex .ex-steps button { height: auto } .ex-steps em { display: none } .ex-level dl { grid-template-columns: 1fr 1fr; gap: 10px 20px } .ex-truth b { display: block } .ex-steps small { margin: 0 0 0 auto; white-space: nowrap } .ex-steps i { position: static; flex: none; width: 30px; height: 30px; font-size: 17px; margin-left: 0 } .ex .ex-steps [aria-selected=true] { transform: none; box-shadow: -7px 0 0 var(--cinnabar) }
+  .ex-desks a { padding: 16px 14px } .ex-desks b { font-size: 34px } .ex-eras ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px }
+  .ex-pass { width: 100%; height: 400px; line-height: 2.4 } .ex-board-wrap { grid-template-columns: 1fr } .ex-board-t { grid-row: auto } .ex-board-t h1 { font-size: 42px } .ex-board { height: 400px; padding: 28px 18px } .night .ex-board .me b, .ex-board .me b { font-size: 42px } .ex-result .ex-sheet { margin-inline: -18px }
+  .ex-filter fieldset { display: block } .ex-filter legend { float: none; width: auto } .ex-modal > div { padding: 28px 24px } .ex-scroll { font-size: 26px }
+}

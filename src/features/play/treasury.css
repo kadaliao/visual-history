@@ -1,0 +1,56 @@
+/* 图鉴：三架多宝格。木框是格与格之间的底色，揭开的格子亮，没揭开的是墨拓。 */
+.tr { --wood: color-mix(in srgb, var(--ochre) 42%, var(--ink)); --row: 104px; padding: 0 40px 70px }
+.tr-head { display: flex; align-items: baseline; gap: 28px; padding: 26px 0 22px } .tr-head h1 { font: 400 var(--t-2xl)/1.1 var(--display); flex: none } .tr-head .play-link { margin-left: auto }
+.tr-case { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: var(--row); gap: 10px; background: var(--wood); padding: 14px; margin-bottom: 34px; position: relative }
+.tr-case::before, .tr-case::after { content: ''; position: absolute; bottom: -14px; width: 70px; height: 14px; background: var(--wood) } .tr-case::before { left: 26px } .tr-case::after { right: 26px }
+.is-1 { grid-template-areas: 'a a a b b c c c c d d d' 'a a a b b c c c c d d d' 'e e e b b c c c c h h h' 'e e e b b f f g g h h h' 'e e e l l f f g g h h h' 'e e e l l f f g g h h h' }
+.is-2 { grid-template-areas: 'a a b b b b c c c d d d' 'a a b b b b c c c d d d' 'a a b b b b c c c e e e' 'g g h h h h f f f e e e' 'g g h h h h f f f l l l' 'g g h h h h f f f l l l' }
+.is-3 { grid-template-areas: 'a a b b b c c d d d e e' 'a a b b b c c d d d e e' 'a a b b b c c f f f f f' 'g g h h h c c f f f f f' 'g g h h h i i i i j j j' 'g g l l l i i i i j j j' }
+.tr-cell { position: relative; background: var(--silk-lt); display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; padding: 20px 10px 8px; min-width: 0; text-align: center; border-top: 9px solid color-mix(in srgb, var(--silk-dk) 75%, var(--wood)) }
+.tr-cell > img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; min-height: 0; transition: translate .35s cubic-bezier(.2, .8, .2, 1), scale .35s cubic-bezier(.2, .8, .2, 1); transform-origin: 50% 100% }
+.tr-tag { display: grid; line-height: 1.4; padding-top: 6px; position: relative; width: 100% } .tr-tag b { font: 400 16px/1.4 var(--display) } .tr-tag i { font: 450 var(--t-xs)/1.45 var(--body); text-wrap: balance }
+.tr-cell.is-rub { background: var(--ink); color: var(--silk); border-top-color: color-mix(in srgb, var(--ink) 70%, var(--ink-2)) } .is-rub > img, .is-rub .tv-face { filter: url(#play-rub) }
+.tr-cell em { position: absolute; right: 8px; top: 8px; font: 400 15px/1 var(--display); padding: 6px 5px; background: var(--cinnabar); color: var(--silk-lt); writing-mode: vertical-rl }
+.tr-cell:focus-visible { outline: 3px solid var(--gold-lt); outline-offset: -6px }
+@media (hover: hover) { .tr-cell:hover > img { translate: 0 -5px; scale: 1.04 } }
+.tr-named { writing-mode: vertical-rl; font: 400 28px/1.2 var(--display); letter-spacing: .1em; align-self: center; max-height: 100%; background: var(--ink); color: var(--silk-lt); padding: 14px 10px }
+.tr-plate { color: var(--gold-lt); display: grid; align-content: center; justify-items: center; text-align: center; padding: 6px; border: 1px solid var(--gold); margin: 6px } .tr-plate h2 { font: 400 27px/1.3 var(--display); letter-spacing: .08em } .tr-plate p { font-size: var(--t-xs); line-height: 1.6 }
+.tr-fine { font-size: var(--t-s); color: var(--ink-2) }
+
+/* 拿起来看 */
+.tv { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: var(--ink); color: var(--silk-lt); overflow: hidden }
+.tv[open] { display: grid; grid-template-columns: minmax(0, 1fr) 430px } .tv::backdrop { background: var(--ink) } .tv :focus-visible { outline-color: var(--gold-lt) }
+.tv-stage { position: relative; display: grid; place-items: center; touch-action: none; cursor: grab; perspective: 1300px; --x: .36; --y: .4 } .tv-stage.is-lens { cursor: none }
+.tv-stage:focus-visible { outline-offset: -8px }
+.tv-spot { position: relative; width: min(74%, 74vh); aspect-ratio: 1; z-index: 1; transform-style: preserve-3d }
+.tv-body { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(calc((var(--x) - .5) * 58deg)) rotateX(calc((.5 - var(--y)) * 30deg)); transition: transform .22s ease-out }
+.is-lens .tv-body, .is-rub .tv-body { transform: none }
+.tv-body img, .tv-gloss { position: absolute; inset: 0; width: 100%; height: 100% } .tv-edge { filter: brightness(.38) saturate(.7) }
+.tv-gloss { mask: var(--m) center / 100% 100% no-repeat; -webkit-mask: var(--m) center / 100% 100% no-repeat; mix-blend-mode: soft-light; background: radial-gradient(circle at calc((1 - var(--x)) * 100%) calc((1 - var(--y)) * 90%), var(--silk-lt), transparent 42%, color-mix(in srgb, var(--ink) 55%, transparent) 95%) } .is-lens .tv-gloss { opacity: 0 }
+.tv-body .tr-named { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; font-size: 54px; background: none }
+.tv-lens { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: 230px; height: 230px; translate: -50% -50%; border-radius: 50%; border: 5px solid var(--gold); background: var(--m) calc(var(--x) * 100%) calc(var(--y) * 100%) / 1650px 1650px no-repeat var(--ink); pointer-events: none }
+.tv-plinth { position: absolute; left: 0; right: -430px; bottom: 0; height: 17%; background: color-mix(in srgb, var(--ochre) 30%, var(--ink)); border-top: 2px solid color-mix(in srgb, var(--ochre) 70%, var(--ink)) }
+.tv-text { position: relative; z-index: 2; padding: 40px 52px 40px 24px; align-self: center; max-height: 100dvh; overflow-y: auto } .tv-age { color: var(--gold-lt) } .tv h2 { font: 400 var(--t-2xl)/1.25 var(--display); margin: 4px 0 18px } .tv-desc { line-height: 1.95 }
+.tv dl { margin: 22px 0 26px; display: grid; gap: 8px } .tv dl > div { display: grid; grid-template-columns: 5em 1fr; align-items: baseline } .tv dt { color: var(--silk-dk) }
+.tv .btn { background: var(--silk-lt); color: var(--ink); display: inline-block; margin-bottom: 26px; line-height: 1.3 } .tv .btn:hover { background: var(--gold-lt) } .tv .play-link:hover { color: var(--gold-lt) }
+.tv-act { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-bottom: 26px } .tv small { font-size: var(--t-xs); color: var(--silk-dk) }
+@media (prefers-reduced-motion: no-preference) { .tv-spot { animation: tv-lift .55s cubic-bezier(.2, .8, .2, 1) } } @keyframes tv-lift { from { opacity: 0; translate: 0 60px; scale: .86 } }
+
+/* 我的画卷 */
+.my { margin-top: 54px; scroll-margin-top: 24px } .my > h2 { font: 400 var(--t-2xl)/1.2 var(--display); margin-bottom: 18px }
+.my-roll { background: var(--silk-lt); border: solid var(--azurite); border-width: 11px 0; overflow: auto hidden; position: relative }
+.my-paint { position: relative; height: 230px; min-width: 1240px } .my-hills { position: absolute; inset: 0 0 62px } .my-hills .pk { position: absolute; width: 78px; translate: -50% } 
+.my-paint > a { position: absolute; bottom: 0; height: 62px; display: grid; align-content: center; justify-items: center; line-height: 1.35; border-top: 1px solid var(--ink-3); border-left: 1px solid var(--silk-dk) } .my-paint > a b { font: 400 var(--t-s)/1.3 var(--display); white-space: nowrap } .my-paint > a i { font: 450 var(--t-xs)/1.4 var(--body) } .my-paint > a:hover { background: var(--silk) } .my-paint > a:focus-visible { outline-offset: -3px }
+.my-note { display: grid; grid-template-columns: auto 1fr auto; gap: 30px; align-items: center; margin-top: 26px } .my-note p { font-size: 19px; line-height: 2 } .my-note p b { font: 400 30px/1 var(--display); margin: 0 6px; color: var(--cinnabar) }
+.my-seal { writing-mode: vertical-rl; font: 400 32px/1 var(--display); letter-spacing: .08em; background: var(--cinnabar); color: var(--silk-lt); padding: 16px 13px }
+.my-reset > div { border: 1.5px solid var(--cinnabar); padding: 14px 18px; max-width: 290px } .my-reset p { font-size: var(--t-s); line-height: 1.65; margin-bottom: 12px } .my-reset .btn { font-size: 16px; padding: 10px 16px; margin-right: 10px }
+
+@media (max-width: 760px) {
+  .tr { padding: 0 12px 40px; --row: 58px } .tr-head { flex-wrap: wrap; gap: 8px 16px; padding: 16px 6px } .tr-head h1 { order: -2 } .tr-head .play-link { order: -1 } .tr-head p { font-size: var(--t-s) }
+  .tr-case { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; padding: 9px } .tr-cell { padding: 12px 6px 6px; border-top-width: 6px } .tr-tag b { font-size: 15px; line-height: 1.3 } .tr-tag i { font-size: 12px } .tr-plate { margin: 3px } .tr-plate h2 { font-size: 22px }
+  .is-1 { grid-template-areas: 'a a a a b b' 'a a a a b b' 'a a a a b b' 'd d d d b b' 'd d d d b b' 'd d d d b b' 'c c c c c c' 'c c c c c c' 'c c c c c c' 'c c c c c c' 'e e e f f f' 'e e e f f f' 'e e e f f f' 'e e e f f f' 'g g g h h h' 'g g g h h h' 'g g g h h h' 'g g g h h h' 'l l l l l l' 'l l l l l l' }
+  .is-2 { grid-template-areas: 'a a b b b b' 'a a b b b b' 'a a b b b b' 'a a b b b b' 'c c c d d d' 'c c c d d d' 'c c c d d d' 'c c c e e e' 'f f f e e e' 'f f f e e e' 'f f f g g g' 'f f f g g g' 'h h h g g g' 'h h h g g g' 'h h h l l l' 'h h h l l l' }
+  .is-3 { grid-template-areas: 'a a a b b b' 'a a a b b b' 'a a a b b b' 'a a a b b b' 'c c d d d d' 'c c d d d d' 'c c d d d d' 'c c e e e e' 'l l e e e e' 'l l e e e e' 'f f f f f f' 'f f f f f f' 'f f f f f f' 'g g g h h h' 'g g g h h h' 'g g g h h h' 'g g g h h h' 'i i i i i i' 'i i i i i i' 'i i i i i i' 'i i i i i i' 'j j j j j j' 'j j j j j j' 'j j j j j j' }
+  .tv[open] { grid-template-columns: 1fr; grid-template-rows: 47dvh auto; overflow-y: auto; align-content: start } .tv-spot { width: min(80%, 38dvh) } .tv-text { position: relative; z-index: 2; padding: 20px 20px 34px; align-self: start; max-height: none } .tv h2 { margin-bottom: 10px } .tv dl { margin: 14px 0 18px } .tv-plinth { right: 0 } .tv-lens { width: 160px; height: 160px; background-size: 1000px 1000px } .tv-act { margin-bottom: 16px }
+  .my { margin-top: 34px } .my-roll { margin: 0 -12px } .my-note { grid-template-columns: auto 1fr; gap: 16px; align-items: start } .my-note p { font-size: var(--t-m) } .my-note p b { font-size: 24px } .my-reset { grid-column: 1 / 3 } .my-seal { font-size: 25px; padding: 12px 9px }
+}

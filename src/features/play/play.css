@@ -1,0 +1,201 @@
+/* 推演：三个玩法三种材质。补江是磁青泥金，抉择是折子，排卷是绢本手卷。 */
+.pk { display: grid; align-items: end; justify-items: center; overflow: visible }
+.pk > * { width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: 50% 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none }
+.pk-gilt img { filter: url(#play-gilt) }
+.pk-ink img { filter: grayscale(1) contrast(.9) brightness(1.12) sepia(.18) }
+.pk-line path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke }
+.pk-gilt .pk-line { color: var(--gold-lt) } .pk-gilt .pk-body { fill: var(--night-2) }
+.pk-color .pk-line { color: var(--gold) } .pk-color .pk-body { fill: var(--malachite) }
+.pk-ink .pk-line { color: var(--ink-2) } .pk-ink .pk-body { fill: var(--silk-lt) }
+.pk-line .pk-fold { stroke-width: 1; opacity: .7 } .pk-line.is-dashed path { stroke-dasharray: 5 6 }
+
+.play-bar { display: flex; align-items: baseline; gap: 22px; padding: 26px 40px 0; font-family: var(--display) }
+.play-bar h1 { font: 400 var(--t-xl)/1.1 var(--display) }
+.play-back { font-size: var(--t-m); padding: 6px 0; border-bottom: 1px solid; line-height: 1 }
+.play-bar-side { margin-left: auto; display: flex; align-items: baseline; gap: 26px; font-size: var(--t-m) }
+.play-bar-side b { font-weight: 400; font-size: 26px; margin-left: 8px; font-variant-numeric: tabular-nums }
+.play-link { font-family: var(--display); font-size: var(--t-m); line-height: 1.3; border-bottom: 1px solid; padding: 4px 0; white-space: nowrap }
+.play-link:hover { color: var(--cinnabar) }
+
+/* ── 入口 ── */
+.hall { display: grid; grid-template: 46fr 54fr / 58fr 42fr; height: 100dvh; min-height: 640px }
+.hall > a { position: relative; overflow: hidden; display: block }
+.hall-text { position: absolute; z-index: 2 }
+.hall-text h2 { font: 400 var(--t-2xl)/1.15 var(--display) }
+.hall-text p { margin: 12px 0 14px; max-width: 23em; line-height: 1.8 }
+.hall-text small { font-size: var(--t-s); line-height: 1.5 }
+.hall-chain { grid-row: 1 / 3; background: var(--night); color: var(--gold-lt) }
+.hall-chain h2 { font-size: var(--t-3xl) }
+.hall-chain .hall-text { left: 56px; top: 56px }
+.hall-river { position: absolute; inset: 0 }
+.hall-river .ch-name { display: none }
+.hall-choice { background: var(--silk-lt) }
+.hall-choice .hall-text { left: 44px; top: 48px; right: 190px }
+.hall-slip { position: absolute; right: 52px; top: 0; bottom: 0; width: 92px; background: var(--silk); border: solid var(--cinnabar); border-width: 0 1.5px; display: grid; justify-items: center; align-items: start; padding-top: 56px; transition: translate .5s cubic-bezier(.2, .8, .2, 1) }
+.hall-slip span { writing-mode: vertical-rl; font: 400 27px/1 var(--display); letter-spacing: .22em; color: var(--cinnabar) }
+.hall-slip::after { content: '封'; position: absolute; bottom: 44px; left: 50%; translate: -50%; width: 50px; height: 50px; display: grid; place-items: center; font: 400 27px/1 var(--display); background: var(--cinnabar); color: var(--silk-lt) }
+.hall-scroll { background: var(--silk) }
+.hall-scroll .hall-text { left: 44px; top: 40px; right: 44px }
+.hall-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 42%; display: flex; align-items: end; border-bottom: 14px solid var(--ochre); transition: translate .6s cubic-bezier(.2, .8, .2, 1) }
+.hall-strip .pk { flex: 1; margin: 0 -14px; height: 82% } .hall-strip .pk:nth-child(even) { height: 58% } .hall-strip .pk:nth-child(3) { height: 100% }
+.hall > a:focus-visible { outline-offset: -6px } .hall-chain:focus-visible { outline-color: var(--gold-lt) }
+@media (hover: hover) { .hall-choice:hover .hall-slip { translate: 0 14px } .hall-scroll:hover .hall-strip { translate: 0 -8px } }
+
+/* ── 断流补江 ── */
+.ch { background: var(--night); color: var(--gold-lt); min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto }
+.ch :focus-visible, .ch-drag :focus-visible { outline-color: var(--gold-lt) }
+.ch .play-link:hover { color: var(--silk-lt) }
+.ch .btn { background: var(--gold-lt); color: var(--night) } .ch .btn:hover { background: var(--silk-lt) }
+.ch-scene { position: relative; min-height: 380px }
+.ch-river { position: absolute; inset: 0; overflow: visible; z-index: 1; pointer-events: none } .ch-river.is-thin { z-index: auto }
+.ch-river .ch-moat { stroke: none; fill: var(--night) }
+.ch-river path { fill: none; stroke: var(--gold-lt); stroke-linecap: round; stroke-linejoin: round }
+.ch-bed { stroke-width: 1.2; stroke-dasharray: 1 9; opacity: .5 }
+.ch-water { stroke-width: 1.6; stroke-dasharray: 1 1; transition: stroke-dashoffset .75s cubic-bezier(.45, .05, .55, .95) var(--d) }
+.ch-glint { stroke-width: 3.4; opacity: 0 }
+.ch-spot { position: absolute; width: 0; height: 0; color: var(--gold-lt) }
+.ch-shape { position: absolute; left: calc(var(--w) / -2); bottom: 0; width: var(--w); height: var(--h); display: grid; align-items: end }
+.ch-shape svg { width: 100%; height: 100% }
+.ch-name { position: absolute; bottom: calc(var(--h) + 8px); left: 0; translate: -50%; width: 11em; text-align: center; display: grid; justify-items: center; line-height: 1.35; font: 400 20px/1.35 var(--display); text-wrap: balance }
+.ch-name b { font-weight: 400 } .ch-name i, .ch-pick i { font: 450 var(--t-xs)/1.5 var(--body); opacity: .8 }
+.at-right .ch-name, .at-left .ch-name { translate: none; bottom: auto; top: calc(var(--row) * -1 + 15px); width: calc(var(--rest) - 10px); font-size: 17px; line-height: 1.25 }
+.at-right .ch-name { left: 72px; justify-items: start; text-align: left } .at-left .ch-name { left: auto; right: 72px; justify-items: end; text-align: right }
+.ch-spot:not(.is-wet, .ch-gap) .pk { opacity: .5 } .ch-spot .pk { transition: opacity .8s }
+.ch-gap .ch-shape { opacity: .5; transition: opacity .2s } .ch-gap .ch-name { opacity: .75; font-size: 22px }
+.ch-gap.is-active .ch-shape, .ch-gap.is-active .ch-name, .ch-gap:hover .ch-shape { opacity: 1 }
+.ch-gap.is-active .pk-line path { stroke-width: 2.4 } .ch-gap.is-over .pk-body { fill: var(--night-2) }
+.ch-gap:focus-visible { outline: 0 } .ch-gap:focus-visible .ch-shape { outline: 2px solid var(--gold-lt); outline-offset: 6px }
+.was-gap .ch-name { color: var(--silk-lt) }
+.ch-tray, .ch-tale { position: relative; z-index: 2; background: var(--night) }
+.ch-tray { display: grid; grid-template-columns: minmax(270px, 25%) 1fr; gap: 44px; padding: 20px 40px 26px; border-top: 1px solid color-mix(in srgb, var(--gold-lt) 45%, transparent); height: 238px; align-items: center }
+.ch-msg { max-height: 100%; overflow-y: auto } .ch-msg p { line-height: 1.75; margin-bottom: 10px } .ch-msg.is-bad p { color: var(--silk-lt) } .ch-msg .play-link { font-size: var(--t-s) }
+.ch-msg.is-good p { font-size: var(--t-s); line-height: 1.65 } .ch-msg.is-good b { display: block; font: 400 var(--t-m)/1.5 var(--display) }
+.ch-msg b span, .ch-tale h3 span { font: 450 var(--t-xs)/1 var(--body); margin: 0 .6em; opacity: .8 }
+.ch-pool { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 10px }
+.ch-pick { position: relative; display: grid; grid-template-rows: 88px 1fr; gap: 8px; justify-items: center; align-items: start; touch-action: none; cursor: grab; padding: 4px 2px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+.ch-pick .pk { width: 100%; height: 88px; transition: translate .25s } .ch-pick > span:nth-of-type(2) { display: grid; justify-items: center; text-align: center; font: 400 17px/1.35 var(--display); text-wrap: balance; min-height: 3.6em; align-content: start }
+.ch-pick b { font-weight: 400 } .ch-pick kbd { position: absolute; left: 4px; top: 0; font: 400 var(--t-xs)/1 var(--display); opacity: .65 }
+.ch-pick.is-used, .ch-pick.is-away { opacity: .15; cursor: default } .ch-pick.is-no { opacity: .42; cursor: default } .ch-pick.is-no b { text-decoration: line-through }
+@media (hover: hover) { .ch-pick:not(.is-used, .is-no):hover .pk { translate: 0 -7px } }
+.ch-drag { position: fixed; z-index: 90; pointer-events: none; translate: -50% -62%; width: 170px; text-align: center; color: var(--gold-lt); font: 400 18px/1.3 var(--display) }
+.ch-drag .pk { height: 118px } .ch-drag b { font-weight: 400 }
+.ch-tale { padding: 20px 40px 30px; border-top: 1px solid color-mix(in srgb, var(--gold-lt) 45%, transparent) }
+.ch-tale-head { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 14px } .ch-tale h2 { font: 400 26px/1.2 var(--display) } .ch-tale-act { display: flex; gap: 26px; align-items: center; flex-direction: row-reverse }
+.ch-tale ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 28px }
+.ch-tale h3 { font: 400 var(--t-m)/1.4 var(--display); margin-bottom: 6px } .ch-tale li p { font-size: var(--t-s); line-height: 1.7; color: var(--silk) } .ch-tale .is-key p { color: var(--silk-lt) }
+@media (prefers-reduced-motion: no-preference) {
+  .ch-glint { stroke-dasharray: .02 .23; animation: ch-flow 3.4s linear infinite, ch-in .6s calc(var(--d) + .5s) forwards }
+  .is-shaking { animation: play-shake .42s } .ch-gap.is-active .pk-line { animation: ch-breathe 2.6s ease-in-out infinite }
+  .was-gap .pk { animation: ch-land .5s cubic-bezier(.3, 1.3, .5, 1) }
+}
+@keyframes ch-flow { to { stroke-dashoffset: -1 } } @keyframes ch-in { to { opacity: .85 } } @keyframes ch-breathe { 50% { opacity: .5 } }
+@keyframes ch-land { from { translate: 0 -34px } } @keyframes play-shake { 20%, 60% { translate: -9px } 40%, 80% { translate: 9px } }
+
+/* ── 历史抉择 ── */
+.cx { min-height: 100dvh; padding-bottom: 60px }
+.cx-wait { padding: 30vh 0; text-align: center; font: 400 var(--t-xl) var(--display); color: var(--ink-3) }
+.tcy { text-combine-upright: all } .upr { text-orientation: upright }
+.cx-label { writing-mode: vertical-rl; font-family: var(--display) }
+.cx-lead { display: flex; gap: 40px; align-items: center; justify-content: space-between; padding: 26px 40px 30px } .cx-lead p { max-width: 40em } .cx-lead .btn { flex: none }
+.cx-desk { display: flex; flex-wrap: wrap; gap: 34px 38px; padding: 0 40px; align-items: end }
+.cx-pile h2 { font: 400 var(--t-l)/1.2 var(--display); margin-bottom: 10px } .cx-pile > div { display: flex; border-bottom: 5px solid var(--ochre) }
+.cx-spine { position: relative; width: 62px; height: 268px; background: var(--silk-lt); border-left: 1px solid var(--silk-dk); display: grid; justify-items: center; align-items: start; padding-top: 18px; transition: translate .3s }
+.cx-spine:nth-child(2) { height: 250px; align-self: end } .cx-spine:nth-child(3) { height: 260px; align-self: end }
+.cx-spine .cx-label { font-size: 20px; line-height: 1.25; letter-spacing: .06em; max-height: 206px } .cx-spine.is-read { background: color-mix(in srgb, var(--silk-lt) 40%, var(--silk)) }
+.cx-stamp { position: absolute; bottom: 12px; width: 32px; height: 32px; display: grid; place-items: center; border: 1.5px solid var(--cinnabar); color: var(--cinnabar); font: 400 19px/1 var(--display) }
+@media (hover: hover) { .cx-spine:hover { translate: 0 -12px } }
+.cx-none { display: grid; justify-items: center; text-align: center; gap: 16px; padding: 9vh 24px } .cx-none h2 { font: 400 var(--t-2xl)/1.2 var(--display) } .cx-none p { max-width: 26em }
+.cx-seal, .cx-envelope { position: relative; background: var(--silk-lt); border: solid var(--cinnabar); border-width: 0 2px; display: grid; justify-items: center }
+.cx-seal { width: 110px; height: 250px; align-content: center } .cx-seal span, .cx-wax { width: 58px; height: 58px; background: var(--cinnabar); color: var(--silk-lt); font: 400 31px/58px var(--display); text-align: center }
+.cx-cover { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 90px; min-height: 74vh; padding: 30px 24px }
+.cx-envelope { width: 210px; height: 480px; align-content: space-between; padding: 46px 0 54px; transition: rotate .4s, translate .4s; rotate: -2deg } .cx-envelope .cx-label { font-size: 36px; line-height: 1.3; letter-spacing: .12em; max-height: 310px }
+.cx-envelope::before { content: ''; position: absolute; inset: 12px; border: 1px solid var(--cinnabar); pointer-events: none } .cx-envelope:hover { rotate: 0deg; translate: 0 -6px }
+.cx-who { max-width: 420px; display: grid; justify-items: start; gap: 18px } .cx-who h2 { font: 400 var(--t-2xl)/1.4 var(--display); margin-top: -10px } .cx-who p { font-size: var(--t-l) }
+.cx-memo { margin: 26px 40px 0; display: grid; grid-template-columns: auto auto; justify-content: center; direction: rtl; position: relative }
+.cx-memo > * { direction: ltr }
+.cx-letter, .cx-opts { height: 484px; padding: 36px 26px }
+.cx-letter { writing-mode: vertical-rl; border-right: 14px solid var(--ochre); outline-offset: 0;
+  --col: 43px; line-height: var(--col); background-image: repeating-linear-gradient(to left, transparent 0 calc(var(--col) - 1px), color-mix(in srgb, var(--cinnabar) 38%, transparent) calc(var(--col) - 1px) var(--col)), linear-gradient(var(--silk-lt), var(--silk-lt)); background-origin: content-box, border-box; background-clip: content-box, border-box; background-position: 100% 0 }
+.cx-letter h2 { font: 400 32px/calc(var(--col) * 1) var(--display); letter-spacing: .1em } .cx-role { color: var(--cinnabar); font: 400 21px/var(--col) var(--display) } .cx-setup { font-size: 20px; line-height: var(--col); letter-spacing: .06em; text-align: justify }
+.cx-opts { display: flex; flex-direction: row-reverse; gap: 16px; border-left: 14px solid var(--ochre); border-right: 1px solid var(--silk-dk); align-items: start; background-color: color-mix(in srgb, var(--silk-lt) 72%, var(--silk)) }
+.cx-slip { writing-mode: vertical-rl; height: 400px; background: var(--silk-lt); border: 1px solid var(--ink-3); padding: 28px 12px 16px; text-align: left; line-height: 34px; font-size: 19px; letter-spacing: .05em; position: relative; transition: translate .3s, opacity .4s; display: block }
+.cx-slip i { font: 400 20px/34px var(--display); color: var(--cinnabar) } .cx-slip span { display: inline }
+.cx-slip i::after { content: '　' }
+.cx-slip em, .cx-slip u, .cx-back em { font-style: normal; text-decoration: none; font-family: var(--display); line-height: 1 }
+.cx-slip em { position: absolute; left: -9px; bottom: 14px; background: var(--cinnabar); color: var(--silk-lt); padding: 9px 6px; font-size: 21px } .cx-slip u { position: absolute; right: -13px; top: -27px; writing-mode: horizontal-tb; border: 1.5px solid var(--cinnabar); border-radius: 50%; color: var(--cinnabar); width: 50px; height: 50px; display: grid; place-items: center; font-size: 16px; background: var(--silk-lt) }
+.cx-slip:disabled { cursor: default; color: inherit } .cx-memo:not(.at-open) .cx-slip:not(.is-mine, .is-real) { opacity: .5 } .cx-slip.is-mine { border: 2px solid var(--cinnabar) }
+@media (hover: hover) { .cx-slip:not(:disabled):hover { translate: 0 -10px; border-color: var(--cinnabar) } }
+.cx-hint { text-align: center; margin-top: 18px; color: var(--ink-2) }
+.cx-road, .cx-truth { max-width: 1060px; margin: 34px auto 0; padding: 0 40px } .cx-road:focus, .cx-truth:focus, .cx-letter:focus { outline: 0 }
+.cx-road { display: grid; grid-template-columns: 180px 1fr auto; gap: 26px; align-items: center } .cx-road h3, .cx-truth h3 { font: 400 var(--t-xl)/1.3 var(--display) } .cx-road p { font-size: var(--t-l) }
+.cx-truth h3 { color: var(--cinnabar) } .cx-word { font-size: var(--t-l); margin: 6px 0 22px } .cx-epi { margin-bottom: 22px }
+.cx-truth { border-top: 1.5px solid var(--cinnabar); padding-top: 26px } .cx-back { display: grid; grid-template-columns: 1fr 1fr; gap: 56px } .cx-act { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center }
+.cx-back dl > div { padding: 0 0 16px } .cx-back dt { font: 400 var(--t-m)/1.6 var(--display) } .cx-back dd { font-size: var(--t-s); line-height: 1.75; color: var(--ink-2) } .cx-back em { background: var(--cinnabar); color: var(--silk-lt); padding: 4px 6px; margin-right: 8px; font-size: 15px }
+@media (prefers-reduced-motion: no-preference) {
+  .cx-letter { animation: cx-unfold .7s cubic-bezier(.2, .8, .2, 1) backwards; transform-origin: 100% 50% } .cx-opts { animation: cx-unfold .7s .35s cubic-bezier(.2, .8, .2, 1) backwards; transform-origin: 100% 50% }
+  .cx-slip { animation: cx-drop .5s calc(.8s + var(--k) * .12s) cubic-bezier(.2, .8, .2, 1) backwards } .cx-slip em, .cx-slip u { animation: cx-press .35s cubic-bezier(.3, 1.4, .5, 1) backwards }
+}
+@keyframes cx-unfold { from { transform: perspective(1400px) rotateY(82deg) } } @keyframes cx-drop { from { opacity: 0; translate: 0 -26px } } @keyframes cx-press { from { opacity: 0; scale: 1.9 } }
+
+/* ── 时序排卷 ── */
+.sc { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto }
+.sc-spans { display: flex; gap: 4px } .sc-spans button { font-family: var(--display); padding: 7px 12px; line-height: 1.1 } .sc-spans [aria-pressed=true] { background: var(--ink); color: var(--silk-lt) }
+.sc-scroll { display: flex; align-items: center; justify-content: center; padding: 20px 40px; min-width: 0 }
+.sc-rod { flex: none; width: 24px; height: 500px; background: linear-gradient(to right, var(--ink), var(--ochre) 38%, var(--ochre) 52%, var(--ink)); position: relative; z-index: 2 }
+.sc-rod::before, .sc-rod::after { content: ''; position: absolute; left: 5px; right: 5px; height: 16px; background: var(--ink) } .sc-rod::before { top: -16px } .sc-rod::after { bottom: -16px }
+.sc-silk { min-width: 0; height: 452px; background: var(--silk-lt); border: solid var(--azurite); border-width: 13px 0; overflow: auto hidden; scrollbar-width: none } .sc-silk::-webkit-scrollbar { display: none }
+.sc-paint { height: 100%; display: flex; align-items: stretch; padding: 0 14px; width: max-content; min-width: 420px; justify-content: center; position: relative }
+.sc-paint::after { content: ''; position: absolute; left: 0; right: 0; bottom: 47px; border-bottom: 1.5px solid var(--ink-3) }
+.sc-end { align-self: end; padding: 0 4px 12px; font: 400 17px/1 var(--display); color: var(--ink-3) }
+.sc-item { width: 112px; display: grid; grid-template-rows: 1fr calc(100px + 90px * var(--t)) 46px; justify-items: center; position: relative }
+.sc-item b { writing-mode: vertical-rl; font: 400 19px/1.3 var(--display); letter-spacing: .06em; align-self: end; margin-bottom: 8px; max-height: 192px }
+.sc-item .pk { width: 178px; height: 100%; margin: 0 -33px } .sc-item i { font: 450 var(--t-s)/1 var(--body); align-self: center; white-space: nowrap } .sc-item.is-ink i, .sc-item.is-ink b { color: var(--ink-2) }
+.sc-slot { width: 30px; position: relative; z-index: 3; flex: none; transition: width .22s }
+.sc-slot::before { content: ''; position: absolute; left: 50%; top: 18px; bottom: 60px; border-left: 1.5px dashed var(--ink-3); opacity: .55 } .sc-slot::after { content: ''; position: absolute; left: 50%; top: 6px; translate: -50%; border: 7px solid transparent; border-top-color: var(--cinnabar) }
+.sc-slot.is-lit { width: 118px } .sc-slot.is-lit::before { opacity: 1; border-left: 3px solid var(--cinnabar) } .sc-slot:focus-visible { outline-offset: -3px }
+@media (hover: hover) { .sc-slot:hover::before { opacity: 1; border-left: 3px solid var(--cinnabar) } }
+.sc-hand { display: grid; grid-template-columns: 1fr 250px 1fr; gap: 40px; align-items: center; padding: 0 40px 30px; min-height: 220px }
+.sc-note { max-width: 21em; margin-left: auto; font-size: 18px } .sc-note.is-bad { color: var(--cinnabar) }
+.sc-card { touch-action: none; cursor: grab; display: grid; justify-items: center; line-height: 1.35; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; background: var(--silk-lt); padding: 14px 14px 12px; border: 1px solid var(--ink-3) }
+.sc-card .pk { height: 104px; width: 200px } .sc-card b { font: 400 22px/1.35 var(--display); margin-top: 8px; text-wrap: balance } .sc-card i { font: 450 var(--t-s)/1.5 var(--body); color: var(--ink-3) } .sc-card.is-away { opacity: .2 }
+.sc-count { font-size: 16px } .sc-marks { display: inline-flex; gap: 7px; margin-right: 12px } .sc-marks i { width: 13px; height: 13px; background: var(--cinnabar) } .sc-marks .is-gone { background: none; box-shadow: inset 0 0 0 1.5px var(--ink-3) }
+.sc-drag { position: fixed; z-index: 90; pointer-events: none; translate: -50% -70%; width: 190px; text-align: center; text-wrap: balance; font: 400 19px/1.3 var(--display) } .sc-drag .pk { height: 100px } .sc-drag b { font-weight: 400 }
+.sc-done { display: flex; gap: 40px; align-items: center; justify-content: center; padding: 0 40px 36px; min-height: 220px } .sc-done h2 { font: 400 var(--t-xl)/1.3 var(--display) } .sc-done p { max-width: 34em; margin: 8px 0 16px } .sc-act { display: flex; gap: 14px }
+.sc-seal { flex: none; width: 104px; height: 104px; background: var(--cinnabar); color: var(--silk-lt); font: 400 34px/1.15 var(--display); writing-mode: vertical-rl; display: grid; place-content: center; text-align: center; max-inline-size: 104px; padding: 12px; letter-spacing: .06em }
+@media (prefers-reduced-motion: no-preference) { .sc-item.is-fresh { animation: sc-in .5s cubic-bezier(.2, .8, .2, 1) } .sc-item.is-fresh:not(.is-ink) .pk { animation: sc-dye 1.1s .15s backwards } .sc-seal { animation: cx-press .4s cubic-bezier(.3, 1.4, .5, 1) } }
+@keyframes sc-in { from { width: 0; opacity: 0 } } @keyframes sc-dye { from { filter: grayscale(1) } }
+
+/* 横向摆不下时，票签挪到信的下面 */
+@media (max-width: 1080px) {
+  .cx-memo { display: block; margin: 16px 12px 0; direction: ltr } .cx-letter { height: 400px; --col: 32px; padding: 20px 12px; min-width: 100%; max-width: 100%; border-right-width: 8px; margin-left: auto; overflow: auto hidden } .cx-letter h2 { font-size: 24px } .cx-role { font-size: 17px } .cx-setup { font-size: 16.5px; letter-spacing: .03em }
+  .cx-opts { height: auto; flex-direction: column; padding: 14px 12px; gap: 10px; border: 0; border-right: 8px solid var(--ochre) } .cx-slip { writing-mode: horizontal-tb; height: auto; width: 100%; padding: 12px 14px; font-size: 17px; line-height: 1.65 } .cx-opts { padding-top: 26px } .cx-slip i { font-size: 18px; line-height: 1.5 } .cx-slip em { left: auto; right: 12px; bottom: -10px; padding: 6px 8px; font-size: 17px } .cx-slip u { right: 6px; top: -22px; width: 44px; height: 44px; font-size: 14px }
+}
+
+/* ── 手机 ── */
+@media (max-width: 760px) {
+  .play-bar { padding: 14px 18px 0; gap: 12px; flex-wrap: wrap } .play-bar h1 { font-size: 24px } .play-bar-side { gap: 12px; font-size: var(--t-s) } .play-bar-side b { font-size: 19px; margin-left: 4px } .play-back { font-size: var(--t-s) }
+  .hall { display: block; height: auto } .hall > a { height: 300px } .hall > .hall-chain { height: 440px }
+  .hall-chain h2 { font-size: var(--t-3xl) } .hall-chain .hall-text { left: 20px; top: 26px; right: 20px }
+  .hall-choice .hall-text { left: 20px; top: 28px; right: 104px } .hall-slip { right: 20px; width: 66px; padding-top: 24px } .hall-slip span { font-size: 21px } .hall-slip::after { bottom: 24px; width: 42px; height: 42px; font-size: 22px }
+  .hall-scroll .hall-text { left: 20px; top: 24px; right: 20px } .hall-strip { height: 32% }
+
+  .ch { min-height: calc(100dvh - 58px) } .ch-scene { min-height: calc(var(--n) * 78px); margin-top: 8px } 
+  .ch-tray { display: block; padding: 12px 18px 14px; height: auto; position: sticky; bottom: 58px; background: var(--night); z-index: 3 }
+  .ch-msg { font-size: var(--t-s) } .ch-msg p { line-height: 1.6; margin-bottom: 4px } .ch-gap { scroll-margin-bottom: 400px } .ch-msg.is-good { max-height: 132px; overflow-y: auto } .ch-msg .play-link { float: right; margin-top: -2px }
+  .ch-pool { grid-template-columns: 1fr 1fr; gap: 2px 12px; clear: both; padding-top: 6px } .ch-pick { grid-template: 1fr / 54px 1fr; gap: 8px; align-items: center; justify-items: start; min-height: 50px; padding: 2px 0 } .ch-pick .pk { height: 40px } .ch-pick > span:nth-of-type(2) { font-size: 16px; line-height: 1.25; justify-items: start; text-align: left; min-height: 0 } .ch-pick kbd { display: none }
+  .ch-tale { padding: 18px 18px 26px } .ch-tale-head { flex-wrap: wrap } .ch-tale-act { flex-direction: row } .ch-tale ol { grid-template-columns: 1fr; gap: 16px }
+
+  .cx-lead { display: block; padding: 16px 18px 24px } .cx-lead .btn { margin-top: 14px } .cx-desk { padding: 0 18px; gap: 28px 20px } .cx-spine { width: 53px }
+  .cx-cover { grid-template-columns: 1fr; justify-items: center; gap: 26px; min-height: 0; padding: 26px 18px } .cx-envelope { width: 150px; height: 330px; padding: 30px 0 34px } .cx-envelope .cx-label { font-size: 27px; max-height: 210px } .cx-who { justify-items: center; text-align: center; gap: 12px } .cx-who h2 { font-size: 27px }
+  .cx-road, .cx-truth { padding: 0 18px; margin-top: 26px } .cx-truth { padding-top: 20px } .cx-road { display: block } .cx-road p { font-size: var(--t-m); margin: 8px 0 16px } .cx-word { font-size: var(--t-m) } .cx-back { display: block } .cx-back dl { margin-top: 30px } .cx-hint { padding: 0 18px; font-size: var(--t-s) }
+
+  .sc { min-height: calc(100dvh - 58px); grid-template-rows: auto auto 1fr } .play-bar-side:has(.sc-spans) { display: contents } .sc-spans { order: 3; width: 100%; margin-left: -12px } .sc-spans + span { margin-left: auto; font: 400 var(--t-s) var(--display) } .sc-spans ~ span { font-size: var(--t-s) } .sc-spans ~ span b { font-weight: 400; font-size: 19px; margin-left: 4px } .sc-scroll { padding: 20px 0 } .sc-rod { width: 14px; height: 400px } .sc-rod::before, .sc-rod::after { left: 3px; right: 3px; height: 10px } .sc-rod::before { top: -10px } .sc-rod::after { bottom: -10px }
+  .sc-silk { height: 370px; border-width: 9px 0; flex: 1 } .sc-paint { min-width: 100% } .sc-item { width: 92px; grid-template-rows: 1fr calc(74px + 60px * var(--t)) 42px } .sc-item b { font-size: 17px; max-height: 172px } .sc-item .pk { width: 140px } .sc-slot { width: 34px } .sc-slot.is-lit { width: 84px } .sc-paint::after { bottom: 43px }
+  .sc-hand { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; padding: 0 18px 20px; align-content: start; min-height: 0 } .sc-side { grid-column: 1 / 3; min-height: 3.4em } .sc-note { margin: 0; font-size: 16px; line-height: 1.7; max-width: none } .sc-card { justify-self: center; width: 100%; padding: 8px 12px } .sc-card .pk { height: 70px } .sc-card b { font-size: 19px } .sc-count { font-size: var(--t-s); align-self: center } .sc-marks { display: flex; margin-bottom: 4px }
+  .sc-done { flex-direction: column; align-items: flex-start; padding: 0 18px 24px; gap: 16px; justify-content: flex-start } .sc-done h2 { font-size: 23px } .sc-seal { width: 78px; height: 78px; font-size: 25px; padding: 8px; max-inline-size: 78px }
+}
+/* 矮屏：卷子收矮，手里的山始终看得见 */
+@media (min-width: 761px) and (max-height: 840px) {
+  .sc-scroll { padding-block: 14px } .sc-silk { height: 372px } .sc-rod { height: 410px } .sc-item { grid-template-rows: 1fr calc(70px + 64px * var(--t)) 40px } .sc-item b { font-size: 17px; max-height: 176px } .sc-paint::after { bottom: 41px }
+  .sc-hand, .sc-done { min-height: 0; padding-bottom: 16px } .sc-card { padding: 8px 14px } .sc-card .pk { height: 78px }
+}

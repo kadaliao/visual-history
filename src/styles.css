@@ -1,3 +1,6 @@
+/* 京华老宋的书名号字形有误（显示成 «»），改用思源宋的字形 */
+@font-face { font-family: 'KingHwa_OldSong'; font-weight: 400; font-display: swap; src: url('@chinese-fonts/syst/dist/SourceHanSerifCN/1b7a3fdbf1ca55653f9ef3b95fd7439e.woff2') format('woff2'); unicode-range: U+300A }
+@font-face { font-family: 'KingHwa_OldSong'; font-weight: 400; font-display: swap; src: url('@chinese-fonts/syst/dist/SourceHanSerifCN/f292e088b3113d0c2d3729acccd5c607.woff2') format('woff2'); unicode-range: U+300B }
 /* 全站令牌与通用件。各功能的样式写在自己目录的 css 里，类名加功能前缀。 */
 :root {
   --silk: #d8c49a; --silk-lt: #eadfc3; --silk-dk: #b89f6c;

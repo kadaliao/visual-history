@@ -9,6 +9,7 @@ interface State {
   attempts: Record<string, Attempt>
   exams: ExamRecord[]
   rank: number                       // 科举功名 0–6，见 RANKS
+  days: string[]                     // 学习过的日期 YYYY-MM-DD（本地时区），用来算连续天数
   flags: Record<string, unknown>     // 各功能自用的小记录，键名以功能名开头，如 'play.chain.best'
   sound: boolean
   markRead: (id: string) => void
@@ -19,19 +20,22 @@ interface State {
   reset: () => void
 }
 export const RANKS = ['白身', '童生', '秀才', '举人', '贡士', '进士', '状元']
-const DAY = 864e5, GAP = [0, 0, 1, 3, 7, 21]   // 莱特纳盒：盒号 → 间隔天数
+const today = () => new Date().toLocaleDateString('sv')
+const studied = (days: string[]) => { const t = today(); return days.at(-1) === t ? days : [...days, t] }
+const DAY = 864e5
+export const GAP = [0, 0, 1, 3, 7, 21]   // 莱特纳盒：盒号 → 间隔天数
 export const useStore = create<State>()(persist((set) => ({
-  read: {}, attempts: {}, exams: [], rank: 0, flags: {}, sound: true,
-  markRead: id => set(s => s.read[id] ? s : { read: { ...s.read, [id]: Date.now() } }),
+  read: {}, attempts: {}, exams: [], rank: 0, days: [], flags: {}, sound: true,
+  markRead: id => set(s => s.read[id] ? s : { read: { ...s.read, [id]: Date.now() }, days: studied(s.days) }),
   answer: (qid, node, right) => set(s => {
     const a = s.attempts[qid] ?? { node, right, n: 0, wrong: 0, box: 1, due: 0 }
     const box = right ? Math.min(5, a.box + 1) : 1
-    return { attempts: { ...s.attempts, [qid]: { node, right, n: a.n + 1, wrong: a.wrong + (right ? 0 : 1), box, due: Date.now() + GAP[box] * DAY } } }
+    return { days: studied(s.days), attempts: { ...s.attempts, [qid]: { node, right, n: a.n + 1, wrong: a.wrong + (right ? 0 : 1), box, due: Date.now() + GAP[box] * DAY } } }
   }),
   addExam: r => set(s => ({ exams: [...s.exams, r], rank: r.passed ? Math.max(s.rank, r.level) : s.rank })),
   setFlag: (k, v) => set(s => ({ flags: { ...s.flags, [k]: v } })),
   toggleSound: () => set(s => ({ sound: !s.sound })),
-  reset: () => set({ read: {}, attempts: {}, exams: [], rank: 0, flags: {} }),
+  reset: () => set({ read: {}, attempts: {}, exams: [], rank: 0, days: [], flags: {} }),
 }), { name: 'visual-history' }))
 
 type Prog = Pick<State, 'read' | 'attempts'>
