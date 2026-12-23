@@ -1,0 +1,93 @@
+.sh { --moon: color-mix(in srgb, var(--silk-lt) 90%, var(--night)); --moon-2: color-mix(in srgb, var(--silk-lt) 68%, var(--night-2)); position: fixed; inset: 0 var(--spine) 0 0; overflow: hidden; background: var(--silk); color: var(--ink); user-select: none; -webkit-user-select: none }
+.sh canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block }
+.sh button, .sh a { touch-action: manipulation }
+.sh .loading { position: absolute }
+/* 题签：竖排，底下一枚主题色小印 */
+.sh-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
+.sh-lab { position: absolute; left: 0; top: 0; writing-mode: vertical-rl; display: flex; align-items: center; gap: 5px; font: 400 16.5px/1 var(--display); letter-spacing: .08em; color: var(--ink); opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s, color .4s; white-space: nowrap; will-change: transform
+  ; text-shadow: 0 0 3px var(--silk-lt), 0 0 3px var(--silk-lt), 0 0 6px var(--silk-lt), 0 0 10px var(--silk-lt) }
+.sh-lab.on { opacity: 1; visibility: visible }
+.sh-lab.w3 { font-size: 19px } .sh-lab.w1 { font-size: 14.5px; color: var(--ink-2) }
+.sh-lab i { width: 6px; height: 6px; background: var(--c); flex: none }
+.sh-lab.hot { color: var(--cinnabar) }
+.night .sh-lab { color: var(--gold-lt); text-shadow: none; background: color-mix(in srgb, var(--night) 74%, transparent); padding: 4px 0; box-shadow: 0 0 6px 2px color-mix(in srgb, var(--night) 74%, transparent) }
+.night .sh-lab.hot { color: var(--silk-lt) }
+.night .sh-lab i { box-shadow: 0 0 0 1px var(--gold-lt) }
+.sh-more { position: absolute; top: 46%; writing-mode: vertical-rl; font: 400 16px/1 var(--display); letter-spacing: .1em; color: var(--night); background: var(--gold-lt); padding: 14px 7px; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s } .sh-more span { text-combine-upright: all; margin-block: 3px } .sh-more.on { opacity: 1; visibility: visible; pointer-events: auto } .sh-more:hover { background: var(--silk-lt) } .sh-more.prev { left: 0 } .sh-more.next { right: 0 } .open .sh-more.next { right: 400px }
+/* 开卷 */
+.sh-cues { position: absolute; right: clamp(24px, 9vw, 150px); top: 11vh; display: flex; flex-direction: row-reverse; gap: clamp(14px, 1.9vw, 30px); pointer-events: none }
+.sh-cues p { writing-mode: vertical-rl; font: 400 clamp(24px, 2.5vw, 38px)/1.1 var(--display); letter-spacing: .16em; opacity: 0; clip-path: inset(0 0 100% 0); transition: opacity .5s, clip-path 1s cubic-bezier(.3, .7, .3, 1); text-shadow: 0 0 12px var(--silk-lt), 0 0 5px var(--silk-lt) }
+.sh-cues::before { content: ''; position: absolute; inset: -90px -110px; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--silk-lt) 86%, transparent) 35%, transparent); }
+.sh-cues p.on { opacity: 1; clip-path: inset(-20px) }
+.sh-skip { position: absolute; left: 34px; bottom: 34px; font: 400 18px/1 var(--display); color: var(--silk-lt); background: var(--ink); padding: 12px 18px }
+/* 白天的界面，直接写在绢上 */
+.sh-top, .sh-side { text-shadow: 0 0 4px var(--silk-lt), 0 0 8px var(--silk-lt), 0 0 2px var(--silk-lt) } .night .sh-top { text-shadow: none } .sh-search ul { text-shadow: none }
+.sh-top { position: absolute; left: 34px; top: 28px; display: grid; gap: 14px; width: max-content }
+.sh-search { position: relative; width: 268px }
+.sh-search input { width: 100%; background: none; border: 0; border-bottom: 1.5px solid var(--ink); padding: 6px 2px 8px; font: 400 18px/1.3 var(--display); border-radius: 0; user-select: text; -webkit-user-select: text }
+.sh-search input::placeholder { color: var(--ink-3); opacity: 1 }
+.sh-search input:focus { outline: 0; border-bottom-color: var(--cinnabar); box-shadow: 0 1px 0 var(--cinnabar) }
+.sh-search ul { position: absolute; z-index: 5; top: 100%; left: 0; width: 330px; max-width: calc(100vw - 40px); margin: 0; padding: 6px 0; list-style: none; background: var(--silk-lt); border: 1px solid var(--ink) }
+.sh-search li { display: flex; align-items: baseline; gap: 9px; padding: 7px 14px; font-size: var(--t-s); line-height: 1.45; cursor: pointer; color: var(--ink) }
+.sh-search li i { width: 7px; height: 7px; flex: none; translate: 0 -1px } .sh-search li small { margin-left: auto; color: var(--ink-3); white-space: nowrap; font-size: var(--t-xs) }
+.sh-search li[aria-selected=true] { background: var(--silk) } .sh-search li.none { cursor: default; color: var(--ink-2) }
+.sh-threads { display: flex; gap: 2px; margin-left: -8px }
+.sh-threads button { display: flex; align-items: center; gap: 6px; padding: 7px 8px; font: 400 16px/1 var(--display); transition: opacity .2s }
+.sh-threads i { width: 9px; height: 9px } .sh-threads .off { opacity: .45 } .sh-threads button:hover { opacity: 1 } .sh-threads [aria-pressed=true] { box-shadow: inset 0 -1.5px var(--ink) } .sh-threads .sh-all { color: var(--cinnabar) }
+.sh-side { position: absolute; right: 34px; top: 28px; display: grid; gap: 12px; justify-items: end }
+.sh-text { font: 400 17px/1.35 var(--display); border-bottom: 1px solid; padding-bottom: 3px; transition: color .2s; text-align: left } .sh-text:hover { color: var(--cinnabar) }
+.sh-zoom { position: absolute; right: 34px; bottom: 112px; display: grid; gap: 1px } .sh-zoom button { width: 36px; height: 36px; font: 400 17px/1 var(--display); background: color-mix(in srgb, var(--silk-lt) 78%, transparent) } .sh-zoom button:hover { background: var(--ink); color: var(--silk-lt) }
+.sh-foot { position: absolute; left: 34px; bottom: 84px; max-width: min(860px, calc(100% - 140px)); pointer-events: none }
+.sh-peek { width: fit-content; padding: 7px 14px 8px; margin-left: -14px; background: color-mix(in srgb, var(--silk-lt) 84%, transparent); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; line-height: 1.5; text-shadow: 0 0 5px var(--silk-lt), 0 0 9px var(--silk-lt), 0 0 3px var(--silk-lt) }
+.sh-peek b { font: 400 24px/1.2 var(--display) } .sh-peek span, .sh-peek em { font-style: normal; font-size: var(--t-s) } .sh-peek span { color: var(--ink-2) } .sh-peek a { pointer-events: auto; font-size: var(--t-s); color: var(--cinnabar); border-bottom: 1px solid }
+/* 卷轴条 */
+.sh-bar { position: absolute; left: 34px; right: 34px; bottom: 26px; height: 44px; display: flex; align-items: center }
+.sh-rod { width: 9px; height: 56px; background: var(--night); flex: none; border-block: 5px solid var(--gold) }
+.sh-strip { position: relative; flex: 1; display: flex; height: 40px; background: var(--silk-lt); border-block: 1.5px solid var(--gold) }
+.sh-strip button { position: relative; flex-basis: 0; min-width: 0; overflow: hidden; border-right: 1px solid color-mix(in srgb, var(--ink) 22%, transparent) } .sh-strip button:nth-last-child(2) { border: 0 }
+.sh-dye { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 1.2s cubic-bezier(.3, .7, .3, 1); background: linear-gradient(var(--azurite) 46%, var(--malachite) 46%); opacity: .5 }
+.sh-era { position: relative; font: 400 15px/1 var(--display); white-space: nowrap; color: var(--ink-2) } .sh-strip .now .sh-era { color: var(--ink); font-size: 17px } .sh-strip button:hover .sh-era { color: var(--cinnabar) }
+.sh-era span + span { display: none } .open .sh-era span:first-child { display: none } .open .sh-era span + span { display: inline }
+.sh-frame { position: absolute; top: -5px; bottom: -5px; border: 2px solid var(--cinnabar); pointer-events: none }
+/* 磁青纸说明 */
+.sh-panel { position: absolute; right: 0; top: 0; bottom: 0; width: 400px; overflow: auto; overscroll-behavior: contain; padding: 34px 34px 60px; background: var(--night-2); color: var(--moon); border-left: 1px solid var(--gold); box-shadow: inset 5px 0 0 var(--night-2), inset 6px 0 0 color-mix(in srgb, var(--gold) 45%, transparent); line-height: 1.75; font-size: var(--t-s); animation: sh-in .5s cubic-bezier(.2, .7, .2, 1); user-select: text; -webkit-user-select: text; scrollbar-width: thin; scrollbar-color: var(--gold) transparent }
+@keyframes sh-in { from { transform: translateX(40px); opacity: 0 } }
+.sh-panel h2 { font: 400 32px/1.25 var(--display); color: var(--gold-lt); text-wrap: balance } .sh-panel header { display: grid }
+.sh-when { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; color: var(--moon-2) } .sh-when span { display: inline-flex; align-items: center; gap: 7px } .sh-when span::before { content: ''; width: 9px; height: 9px; background: var(--c); box-shadow: 0 0 0 1px var(--gold-lt) }
+.sh-x { order: -1; justify-self: end; margin: -12px 0 8px; padding: 5px 0; color: var(--moon-2); font: 400 15px/1 var(--display) } .sh-x:hover { color: var(--gold-lt) }
+.sh-gist { margin-top: 14px; font-size: var(--t-m); line-height: 1.75; color: var(--silk-lt) } .sh-state { margin-top: 10px; color: var(--moon-2) }
+.sh-acts { display: flex; gap: 10px; margin: 20px 0 26px }
+.sh-btn { display: inline-block; font: 400 17px/1 var(--display); padding: 12px 18px; background: var(--gold-lt); color: var(--night); border-radius: 2px; transition: background .2s, color .2s } .sh-btn:hover { background: var(--silk-lt) }
+.sh-btn.line { background: none; color: var(--gold-lt); box-shadow: inset 0 0 0 1px var(--gold) } .sh-btn.line:hover { background: var(--gold-lt); color: var(--night) }
+.sh-dir { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--gold) }
+.sh-dir button { font: 400 23px/1.1 var(--display); color: var(--moon-2); padding: 9px 0 11px; text-align: left; border-bottom: 3px solid transparent; margin-bottom: -2px } .sh-dir small { display: block; font: 400 var(--t-xs)/1.5 var(--body); margin-top: 3px } .sh-dir [aria-checked=true] { color: var(--gold-lt); border-color: var(--gold-lt) } .sh-dir button:hover { color: var(--gold-lt) }
+.sh-gen { display: grid; gap: 4px; margin: 16px 0 6px } .sh-gen b { color: var(--gold-lt); font-weight: 400; font-family: var(--display); font-size: 18px } .sh-gen input { width: 100%; height: 28px; appearance: none; -webkit-appearance: none; background: linear-gradient(var(--gold), var(--gold)) center / 100% 2px no-repeat; cursor: pointer }
+.sh-gen input::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 26px; background: var(--gold-lt); border-radius: 1px } .sh-gen input::-moz-range-thumb { width: 12px; height: 26px; background: var(--gold-lt); border: 0; border-radius: 1px }
+.sh-panel .sh-text { color: var(--gold-lt); margin: 12px 0 4px } .sh-panel .sh-text:hover { color: var(--silk-lt) }
+.sh-panel h3 { font: 400 21px/1.3 var(--display); color: var(--gold-lt); margin: 26px 0 4px } .sh-none { color: var(--moon-2) }
+.sh-links { list-style: none; padding: 0 } .sh-links li + li { border-top: 1px solid color-mix(in srgb, var(--gold) 34%, transparent) }
+.sh-links button { display: block; width: 100%; text-align: left; padding: 11px 0; line-height: 1.7 } .sh-links b { display: flex; align-items: baseline; gap: 9px; font: 400 18px/1.4 var(--display); color: var(--silk-lt); transition: color .2s } .sh-links i { width: 8px; height: 8px; flex: none; box-shadow: 0 0 0 1px var(--gold-lt) } .sh-links span { color: var(--moon-2) } .sh-links button:hover b { color: var(--gold-lt); text-decoration: underline; text-underline-offset: 5px }
+.sh-plan ol { padding: 0 0 0 2.2em; margin: 14px 0 8px } .sh-plan li { padding: 3px 0 } .sh-plan li::marker { color: var(--gold-lt); font-family: var(--display) } .sh-plan small { margin-left: 10px; color: var(--moon-2); font-size: var(--t-xs) } .sh-plan a:hover { color: var(--gold-lt); text-decoration: underline; text-underline-offset: 4px } .sh-plan p { margin-bottom: 12px } .sh-plan h3 { margin-top: 18px }
+.sh-grip { display: none }
+/* 夜里的界面 */
+.night .sh-search input { color: var(--gold-lt); border-color: var(--gold) } .night .sh-search input::placeholder { color: var(--moon-2) } .night .sh-zoom { right: 434px } .night .sh-zoom button { background: var(--night-2); color: var(--gold-lt) } .night .sh-zoom button:hover { background: var(--gold-lt); color: var(--night) }
+.open .sh-bar { right: 434px } .night .sh-strip { background: var(--night-2) } .night .sh-era { color: var(--moon-2) } .night .now .sh-era { color: var(--gold-lt) } .night .sh-frame { border-color: var(--gold-lt) } .night .sh-strip button { border-color: color-mix(in srgb, var(--gold) 40%, transparent) }
+.night .sh-rod { background: var(--gold-lt) } .night :focus-visible { outline-color: var(--gold-lt) }
+.sh-walk { position: absolute; left: 0; right: 0; bottom: 44px; display: grid; justify-items: center; text-align: center; gap: 4px; color: var(--moon); text-shadow: 0 0 10px var(--night), 0 0 4px var(--night); padding: 46px 20px 0; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--night) 88%, transparent) 25%, transparent) center / min(760px, 100%) 100% no-repeat } .sh-walk button { pointer-events: auto } .sh-walk h2 { font: 400 40px/1.25 var(--display); color: var(--gold-lt); animation: sh-up .35s } .sh-walk div { display: flex; gap: 12px; margin-top: 14px; text-shadow: none } .sh-count { font-family: var(--display); font-size: 18px }
+@keyframes sh-up { from { opacity: .55; transform: translateY(6px) } }
+/* 目录兜底 */
+.sh-plain { max-width: 900px; margin: 0 auto; padding: 60px 28px 90px } .sh-plain section { margin-top: 38px } .sh-plain h2 { font: 400 var(--t-xl)/1.3 var(--display) } .sh-plain ul { list-style: none; padding: 0; margin-top: 10px; columns: 260px } .sh-plain li { padding: 3px 0 } .sh-plain i { display: inline-block; width: 10px; height: 10px; margin-right: 9px } .sh-plain a:hover { color: var(--cinnabar) }
+@media (max-width: 1240px) { .sh-era span:first-child { display: none } .sh-era span + span { display: inline } }
+@media (max-width: 900px) { .sh-side { top: 110px } }
+@media (max-width: 760px) {
+  .sh { inset: 0 0 58px 0 }
+  .sh-top { left: 18px; right: 18px; top: 14px; width: auto; gap: 8px } .sh-search { width: 100% } .sh-threads { justify-content: space-between; margin: 0 -6px } .sh-threads button { padding: 9px 5px; font-size: 15px; gap: 5px } .sh-threads .sh-all { display: none }
+  .sh-side { right: 18px; left: 18px; bottom: 112px; top: auto; display: flex; justify-content: space-between; gap: 14px } .sh-side .sh-text { font-size: 15px }
+  .sh-zoom { display: none } .sh-foot { left: 18px; right: 18px; bottom: 62px; max-width: none } .sh-peek em { display: none } .sh-peek em:only-child { display: block } .sh-peek b { font-size: 21px } .sh-peek { gap: 0 12px }
+  .sh-bar { left: 12px; right: 12px; bottom: 12px; height: 34px } .sh-rod { height: 42px; width: 7px } .sh-strip { height: 30px } .sh-strip .sh-era { display: none } .open .sh-bar, .open .sh-top { display: none }
+  .open .sh-more.next { right: 0 } .sh-more { top: 20% } .sh-lab { font-size: 15px } .sh-lab.w3 { font-size: 17.5px } .sh-lab.w1 { font-size: 13.5px }
+  .sh-panel { top: auto; left: 0; width: auto; height: 46dvh; padding: 30px 20px 40px; border-left: 0; border-top: 1px solid var(--gold); box-shadow: none; transition: height .35s cubic-bezier(.2, .7, .2, 1); animation-name: sh-rise } .sh-panel.tall { height: 80dvh }
+  @keyframes sh-rise { from { transform: translateY(80px); opacity: 0 } }
+  .sh-panel h2 { font-size: 26px } .sh-grip { display: grid; place-items: center; position: sticky; top: -30px; z-index: 2; width: 100%; height: 30px; margin: -30px 0 0; background: var(--night-2) } .sh-grip::before { content: ''; width: 44px; height: 3px; background: var(--gold) } .sh-x { position: absolute; right: 20px; top: 14px; margin: 0; z-index: 3 } .sh-panel h2 { margin-top: 14px }
+  .sh-cues { right: 24px; top: 9vh } .sh-cues p { font-size: 22px } .sh-skip { left: 18px; bottom: 20px } .sh-walk { bottom: 24px } .sh-walk h2 { font-size: 28px }
+}
