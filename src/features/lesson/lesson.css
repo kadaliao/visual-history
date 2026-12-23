@@ -1,0 +1,206 @@
+/* 讲解页。类名前缀：ls 版面，wt 源流图，src 史料，qz 随堂题 */
+.ls { padding-bottom: 96px; line-break: strict; text-autospace: normal }
+.ls a:hover { color: var(--cinnabar) }
+.ls-link { font: 400 var(--t-s)/1.6 var(--body); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--ink-3) }
+.ls-link:hover { color: var(--cinnabar); text-decoration-color: currentColor }
+.ls-lost { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px }
+.ls-lost h1 { font: 400 var(--t-2xl)/1.2 var(--display) }
+.ls-empty { color: var(--ink-2) }
+
+/* 山 */
+.peak { display: block; width: 100%; height: auto; overflow: visible }
+.peak-paper { fill: var(--silk) }
+.peak-paint { transition: opacity 1.6s ease-out }
+.peak-line, .peak-fold { fill: none; stroke: var(--ink); stroke-linejoin: round; stroke-linecap: round }
+.peak-line { stroke-width: 1.7 } .peak-fold { stroke-width: .9; opacity: .55 }
+.peak-line.gold { stroke: var(--gold) } .peak-fold.gold { stroke: var(--gold-lt); opacity: .9; stroke-width: 1.2 }
+
+span.peak-img { position: relative; display: block } .peak-img img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100% }
+.peak-img .ink { filter: url(#ls-ink); mask-image: linear-gradient(#000 calc(100% - 7px), transparent) }
+.peak-img .hue { position: absolute; inset: 0; transition: opacity 2.2s ease-out }
+.peak-img.full .hue { filter: drop-shadow(0 0 1px var(--gold)) drop-shadow(0 0 1px var(--gold)) }
+.peak-img.fresh .hue { animation: ls-tint 2.6s ease-out } @keyframes ls-tint { from { opacity: 0; clip-path: inset(100% 0 0 0) } to { clip-path: inset(0) } }
+
+/* 源流图 */
+.waters { position: relative }
+.wt-box { position: relative }
+.wt-svg { position: absolute; inset: 0; overflow: visible }
+.wt-river { cursor: pointer; transition: opacity .25s }
+.wt-river path { fill: none }
+.wt-river .bed { stroke: none; transition: fill .6s }
+.wt-river .bank { stroke: var(--ink-2); stroke-width: 1.1 }
+.wt-river .still { stroke-width: .8; opacity: .38 }
+.wt-river .flow { stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 70 46 24 60; animation: wt-flow 14s linear infinite }
+@keyframes wt-flow { from { stroke-dashoffset: 200 } to { stroke-dashoffset: 0 } }
+.wt-river.dry .bed { fill: var(--silk-lt); fill-opacity: .35 } .wt-river.dry :is(.flow, .still) { stroke: var(--ink-3) } .wt-river.dry .flow { opacity: .55 }
+.wt-river.up.wet .bed, .wt-river.stem.wet .bed { fill: var(--malachite) }
+.wt-river.up.wet .bank, .wt-river.stem.wet .bank { stroke: var(--gold) }
+.wt-river.wet :is(.flow, .still) { stroke: var(--gold-lt); opacity: .8 }
+.wt-river.down .bed { fill: var(--tc); fill-opacity: .3 } .wt-river.down .bank { stroke: var(--tc) } .wt-river.down :is(.flow, .still) { stroke: var(--tc) }
+.wt-river.down.done .bed { fill-opacity: .95 } .wt-river.down.done :is(.flow, .still) { stroke: var(--gold-lt) } .wt-river.down.done .bank { stroke: var(--gold) }
+.wt-river.stem { cursor: default; pointer-events: none }
+.wt-river.on .bank { stroke: var(--cinnabar); stroke-width: 2 }
+.wt-river.off { opacity: .32 }
+.wt-label { position: relative; display: flex; align-items: flex-end; gap: 12px }
+.wt-mark { flex: none; width: 96px } .wt-mark .peak-img { height: 78px }
+.wt-text { display: block; min-width: 0 }
+.wt-name { display: block; font: 400 var(--t-l)/1.35 var(--display); text-wrap: balance }
+.wt-year { display: block; font-size: var(--t-xs); line-height: 1.6; color: var(--ink-2) }
+.wt-year i { font-style: normal; margin-left: .9em; color: var(--ink-3) } .wt-label.done .wt-year i { color: var(--malachite); font-weight: 600 }
+.wt-label.up:not(.done) .wt-year i { color: var(--ink-2) }
+.wt-why { display: block; font: 400 var(--t-s)/1.65 var(--kai); color: var(--ink-2); margin-top: 5px }
+.wt-label.on .wt-name { text-decoration: underline; text-decoration-color: var(--tc); text-decoration-thickness: 2px; text-underline-offset: 6px }
+.wt-label.on .wt-why { color: var(--ink) }
+.ls a.wt-label:hover { color: inherit }
+.wt-label.gen2 .wt-mark { width: 48px } .wt-label.gen2 .peak-img { height: 38px } .wt-label.gen2 .wt-name { font-size: 17px } .wt-label.gen2 .wt-year i { display: none }
+.wt-head { font: 400 var(--t-xl)/1 var(--display) }
+.wt-more { display: flex; align-items: baseline; gap: 14px; font-size: var(--t-xs); color: var(--ink-2) }
+.wt-more button { font: 400 var(--t-s)/1 var(--body); padding: 9px 14px; border: 1px solid var(--ink-2) } .wt-more button:hover { background: var(--ink); color: var(--silk-lt) }
+.wt-none { font: 400 var(--t-m)/1.7 var(--kai); color: var(--ink-2); max-width: 15em }
+.wt-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; font-size: var(--t-xs); line-height: 1.6; color: var(--ink-2) }
+.wt-legend svg { overflow: visible } .wt-legend path { fill: none } .wt-legend span { display: inline-flex; align-items: center; gap: 9px } .wt-legend span + span { margin-left: 18px }
+.lg-wet { stroke: var(--malachite); stroke-width: 7 } .lg-dry { stroke: var(--ink-2); stroke-width: 1.1 }
+
+.is-h { padding: 44px 48px 0 }
+.is-h .wt-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 440px) minmax(0, 1fr); min-height: 520px }
+.is-h .wt-col { display: flex; flex-direction: column; min-width: 0; position: relative }
+.is-h .wt-list { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 26px; padding: 22px 0 }
+.is-h .wt-col.up .wt-label, .is-h .wt-col.up .wt-none { margin-right: 84px }
+.is-h .wt-col.down .wt-label, .is-h .wt-col.down .wt-none { margin-left: 84px }
+.is-h .wt-col.down > .wt-head, .is-h .wt-col.down .wt-more { align-self: flex-end }
+.is-h .wt-up { flex-direction: row-reverse; justify-content: space-between }
+.is-h .wt-core { display: flex; flex-direction: column; justify-content: center; position: relative }
+.is-h .wt-stem { height: 74px; margin: 0 -8px }
+.wt-caption { height: 118px; margin-top: 10px; font-size: var(--t-s); line-height: 1.6; text-align: center; color: var(--ink-2) }
+.wt-caption span { display: block; font: 400 var(--t-m)/1.65 var(--kai); color: var(--ink) }
+.is-h .wt-legend { margin-top: 18px; justify-content: center }
+.is-h.deep-up .wt-box { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(320px, 380px) minmax(0, 1fr) }
+.is-h.deep-down .wt-box { grid-template-columns: minmax(0, 1fr) minmax(320px, 380px) minmax(0, 1fr) minmax(0, .8fr) }
+.is-h.deep-up.deep-down .wt-box { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(280px, 330px) minmax(0, 1fr) minmax(0, .8fr) }
+.is-h .far { justify-content: space-evenly; gap: 8px; padding: 34px 0 20px }
+.is-h .up.far .wt-label { margin-right: 16px } .is-h .down.far .wt-label { margin-left: 44px }
+.is-h.dense .wt-list { gap: 12px } .is-h.dense[class*=deep] .wt-list { gap: 13px; padding: 14px 0 } .is-h.dense .gen1 .wt-mark { width: 78px } .is-h.dense .gen1 .peak-img { height: 60px }
+.is-h[class*=deep] .wt-list { gap: 14px } .is-h[class*=deep] .wt-text { max-width: 11em }
+.is-h[class*=deep] .up:not(.far) .wt-label { margin: 0 56px 0 28px }
+.is-h[class*=deep] .down:not(.far) .wt-label { margin: 0 12px 0 84px }
+.is-h.deep-up .wt-name, .is-h.deep-down .wt-name { font-size: 17px } .is-h.deep-up .gen2 .wt-name, .is-h.deep-down .gen2 .wt-name { font-size: 15px }
+.is-h.deep-up .wt-mark, .is-h.deep-down .wt-mark { width: 62px } .is-h[class*=deep] .gen1 .peak-img { height: 40px } .is-h.deep-up .gen2 .wt-mark, .is-h.deep-down .gen2 .wt-mark { width: 40px }
+.is-h[class*=deep] .gen1 { flex-direction: column-reverse; justify-content: flex-start; align-items: flex-start; gap: 2px } .is-h[class*=deep] .up.gen1 { align-items: flex-end }
+.is-h[class*=deep] .wt-year { white-space: nowrap } .is-h[class*=deep] .up .wt-year { white-space: normal; text-wrap: balance } .is-h[class*=deep] .ls-title h1 { font-size: 40px } .is-h[class*=deep] .ls-when { font-size: var(--t-s) } .is-h[class*=deep] .ls-title small { font-size: 20px }
+
+/* 标题 */
+.ls-title { text-align: center; padding: 0 12px }
+.ls-title h1 { font: 400 var(--t-3xl)/1.16 var(--display); letter-spacing: .02em; text-wrap: balance }
+.ls-title h1 > span { display: inline-block }
+.ls-title.l h1 { font-size: 56px } .ls-title.m h1, .ls-title.s h1 { font-size: var(--t-2xl) }
+.ls-title.s h1 { font-size: 40px }
+.ls-title small { display: block; font-size: 26px; line-height: 1.4; letter-spacing: .06em; margin-top: 10px }
+.ls-when { margin-top: 16px; font-size: var(--t-m); line-height: 1.6 }
+.ls-when > * { display: inline-block; white-space: nowrap }
+.ls-when a { margin-left: 1.2em; text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 5px } .ls-when b { margin-left: 1.2em; font-weight: 600 }
+
+/* 版心：左边挂小标题，中间正文，右边是旁注 */
+.ls-lead, .ls-row, .ls-finish, .ls-on { display: grid; grid-template-columns: 196px minmax(0, 646px) minmax(190px, 236px); column-gap: 48px; justify-content: center; padding: 0 40px }
+.ls-lead { padding-top: 76px; padding-bottom: 72px; align-items: start }
+.ls-hook { grid-column: 2; font: 400 28px/1.72 var(--display); text-align: justify; text-wrap: pretty }
+.ls-wait { color: var(--ink-3) }
+.ls-listen { grid-column: 1; grid-row: 1; justify-self: end; margin-top: 6px; font: 400 19px/1 var(--display); border: 1px solid var(--ink); padding: 11px 16px } .ls-listen:hover { background: var(--ink); color: var(--silk-lt) }
+.ls-hint { grid-column: 3; font: 400 16px/1.75 var(--kai); color: #8f2a21; color: color-mix(in srgb, var(--cinnabar) 82%, var(--ink)); padding-top: 8px }
+.ls-hint a { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; margin: 0 .15em } .ls-hint span { display: block; margin-top: 8px }
+.ls-row { margin-bottom: 60px }
+.ls-h { grid-column: 1; text-align: right; font: 400 23px/1.45 var(--display); padding-top: 4px; text-wrap: balance }
+.ls-text { grid-column: 2; font-size: 19px; line-height: 2.02; text-align: justify; text-wrap: pretty }
+.ls-text p + p { margin-top: 18px }
+.ls-note { grid-column: 3; grid-row: 1 / span 1; height: 0 }
+.ls-sec, .ls-hook, .ls-memo { transition: background .3s }
+.reading .ls-text p, p.ls-hook.reading, .ls-memo.reading p { background: color-mix(in srgb, var(--gold-lt) 46%, transparent); box-shadow: 0 0 0 10px color-mix(in srgb, var(--gold-lt) 46%, transparent) }
+.term { cursor: pointer; border-bottom: 1.5px dotted var(--cinnabar) } .term:hover, .term[aria-expanded=true] { color: var(--cinnabar) }
+.jiazhu { font: 400 .84em/1.6 var(--kai); color: color-mix(in srgb, var(--cinnabar) 82%, var(--ink)); margin: 0 .3em } .jiazhu::before { content: '〔' } .jiazhu::after { content: '〕' }
+.facts { font: 400 16px/1.7 var(--kai); color: var(--ink-2); padding-top: 6px }
+.facts > div { display: grid; grid-template-columns: 1.7em 1fr; margin-bottom: 16px }
+.facts dt { color: var(--cinnabar) } .facts dd { margin: 0 } .facts ul { list-style: none; padding: 0 } .facts li { margin-bottom: 5px } .facts b { font-weight: 400; color: var(--ink); margin-right: .7em } .facts li span { font-size: 14px }
+.facts dd ul:not(:first-child) { margin-top: 5px } .facts dd > ul > li > span { color: var(--ink-2) }
+.facts dd li:has(> span):not(:has(b)) span { margin-left: .7em }
+
+.src { margin: 84px 0 88px; background: var(--silk-lt); padding: 60px 40px }
+.src-in { display: flex; justify-content: center; align-items: center; gap: 64px }
+.src-page { min-width: 0; overflow-x: auto; outline-offset: 6px }
+.src blockquote { font-family: var(--kai) } .src cite { font-style: normal }
+.src-side { flex: 0 1 330px; font-size: var(--t-m); line-height: 1.9 } .src-side h2 { font: 400 23px/1.4 var(--display); margin-bottom: 10px } .src-side p { margin-bottom: 14px; text-align: justify }
+.src-v .src-page { --col: 54px; writing-mode: vertical-rl; border: 5px double var(--ink); padding: 0; direction: ltr }
+.src-v blockquote { height: 442px; padding: 14px 0; font-size: 28px; line-height: var(--col); letter-spacing: .04em; background: repeating-linear-gradient(to left, transparent 0 calc(var(--col) - 1px), var(--ink-3) calc(var(--col) - 1px) var(--col)); box-decoration-break: clone }
+.src-v cite { display: block; font-size: 18px; text-align: end; color: var(--ink-2) }
+.src-h .src-page { flex: 0 1 600px; border-left: 3px solid var(--ink); padding-left: 28px }
+.src-h blockquote { font-size: 27px; line-height: 1.8 } .src-h cite { display: block; font-size: 17px; margin-top: 10px; color: var(--ink-2) }
+
+.ls-myth .wrong { font-family: var(--kai); color: var(--ink-2); text-decoration: underline wavy var(--cinnabar) 1px; text-underline-offset: 7px }
+.ls-aside .ls-text, .ls-disputed .ls-text { font-size: 17px; line-height: 1.95 }
+.ls-memo { padding: 26px 40px 40px; text-align: center } .ls-memo p { display: inline-block; max-width: 24em; font: 400 32px/1.6 var(--display); text-wrap: balance }
+
+.ls-memo span { display: inline-block }
+
+.ls-finish { margin-top: 56px; padding-top: 72px; align-items: start; position: relative }
+.ls-finish::before { content: ''; position: absolute; inset: 0 40px auto; height: 1px; background: var(--ink) }
+.ls-mount { grid-column: 1; position: sticky; top: 40px; margin-left: -34px; font: 400 var(--t-m)/1.7 var(--kai) } .ls-mount p { margin-top: 12px }
+.ls-mount .fresh .peak-line { stroke-dasharray: 900; animation: ls-draw 1.8s ease-out } @keyframes ls-draw { from { stroke-dashoffset: 900 } to { stroke-dashoffset: 0 } }
+.ls-quiz { grid-column: 2 } .ls-quiz h2, .ls-on h2 { font: 400 var(--t-xl)/1.2 var(--display); margin-bottom: 30px }
+.qz { margin-bottom: 56px; position: relative; padding-left: 38px } .qz .btn { margin: 16px 0 0 }
+.qz-stem { font-size: 19px; line-height: 1.8; font-weight: 600; margin-bottom: 14px } .qz-stem em { font-style: normal; font-weight: 450; color: var(--ink-2) }
+.qz-n { position: absolute; left: 0; font: 400 21px/34px var(--display); color: var(--cinnabar) }
+.qz-src { font: 400 20px/1.8 var(--kai); border-left: 3px solid var(--ink); padding-left: 20px; margin: 0 0 18px } .qz-src cite { display: block; font-style: normal; font-size: var(--t-s); color: var(--ink-2) }
+.qz-opts { list-style: none; padding: 0; border-top: 1px solid var(--ink-3) }
+.qz-opts li { border-bottom: 1px solid var(--ink-3) }
+.qz-opts button { width: 100%; min-height: 50px; display: flex; align-items: baseline; gap: 14px; text-align: left; line-height: 1.65; padding: 11px 10px }
+.qz-opts b { flex: none; font: 400 18px/1 var(--display); color: var(--ink-2) } .qz-opts span { flex: 1 } .qz-opts i { flex: none; font: 400 var(--t-s)/1.4 var(--kai) }
+@media (hover: hover) { .qz-opts button:not([aria-disabled=true]):hover { background: var(--silk-lt) } }
+ .qz-opts button[aria-disabled=true] { cursor: default }
+.qz-opts .on { background: var(--silk-lt); box-shadow: inset 4px 0 var(--ink) }
+.qz-opts .ok { background: var(--malachite); color: #fff } .qz-opts .ok b { color: inherit }
+.qz-opts .bad { box-shadow: inset 4px 0 var(--cinnabar) } .qz-opts .bad span { text-decoration: line-through; text-decoration-color: var(--cinnabar) } .qz-opts .bad i { color: var(--cinnabar) } .qz-opts .mute { color: var(--ink-2) }
+.qz-opts.judge { display: flex; border: 0; gap: 12px } .qz-opts.judge li { border: 1px solid var(--ink-2); flex: 0 1 150px } .qz-opts.judge span { font-family: var(--display); font-size: 19px }
+.qz-why { margin: 16px 0 0; line-height: 1.9; text-align: justify } .qz-why b { font: 400 20px/1 var(--display); margin-right: .4em } .qz-why .yes { color: var(--malachite) } .qz-why .no { color: var(--cinnabar) }
+.qz-sum { margin-left: 38px; font: 400 var(--t-l)/1.6 var(--display) } .qz-sum .ls-link { margin-left: 1em }
+
+.ls-on { margin-top: 48px } .ls-on h2 { grid-column: 1; text-align: right; font-size: 23px; line-height: 1.45; margin: 0; padding-top: 8px } .ls-on-main { grid-column: 2 / 4 }
+.ls-on ol { list-style: none; padding: 0; max-width: 646px } .ls-on li a { display: block; padding: 0 0 22px } .ls-on li b { display: block; font: 400 var(--t-l)/1.5 var(--display) } .ls-on li.first b { font-size: 36px; line-height: 1.35; margin-bottom: 4px } .ls-on li span { font: 400 var(--t-m)/1.7 var(--kai); color: var(--ink-2) }
+.ls-on li a:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 7px }
+.ls-doors { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px } .ls .btn:hover { color: var(--silk-lt) }
+.ls-turn { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 32px; margin-top: 64px; padding-top: 26px; border-top: 1px solid var(--ink) } .ls-turn a { display: block; max-width: 46% } .ls-turn a:last-child { text-align: right } .ls-turn span { display: block; font-size: var(--t-s); color: var(--ink-2); line-height: 1.6 } .ls-turn b { display: block; text-wrap: balance; font: 400 var(--t-l)/1.4 var(--display) }
+
+.ls-player { position: fixed; z-index: 40; left: calc(50% - var(--spine) / 2); translate: -50% 0; bottom: 22px; max-width: calc(100vw - 32px); display: flex; align-items: center; background: var(--ink); color: var(--silk-lt); padding: 0 8px 0 20px; font-size: var(--t-s) }
+.ls-player span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 10px } .ls-player button { flex: none; padding: 11px 12px; color: var(--gold-lt) } .ls-player button:hover { text-decoration: underline; text-underline-offset: 5px }
+
+@media (max-width: 1399px) { .is-h { padding-inline: 32px } .is-h .wt-box { grid-template-columns: minmax(0, 1fr) minmax(320px, 360px) minmax(0, 1fr) } .is-h .wt-col.up .wt-label, .is-h .wt-col.up .wt-none { margin-right: 64px } .is-h .wt-col.down .wt-label, .is-h .wt-col.down .wt-none { margin-left: 64px } .is-h .gen1 .wt-mark { width: 80px } }
+@media (max-width: 1180px) {
+  .ls-lead, .ls-row, .ls-finish, .ls-on { grid-template-columns: 150px minmax(0, 646px); column-gap: 36px }
+  .ls-hint, .ls-note { grid-column: 2; grid-row: auto; height: auto; margin-top: 22px }
+  .ls-note .facts { border-top: 1px solid var(--ink-3); padding-top: 18px } .ls-on-main { grid-column: 2 }
+  .is-h .wt-col.up .wt-label, .is-h .wt-col.up .wt-none { margin-right: 56px } .is-h .wt-col.down .wt-label, .is-h .wt-col.down .wt-none { margin-left: 56px } .is-h { padding-inline: 28px }
+}
+@media (max-width: 1160px) {
+  .ls { padding-bottom: 40px }
+  .ls-lead, .ls-row, .ls-finish, .ls-on { display: block; padding-inline: 22px }
+  .ls-title { text-align: left; padding: 40px 22px 0 } .ls-title h1 { font-size: 46px } .ls-title.l h1 { font-size: 42px } .ls-title.m h1 { font-size: 34px } .ls-title.s h1 { font-size: 29px } .ls-title small { font-size: 22px; margin-top: 6px } .ls-when { font-size: var(--t-s); margin-top: 12px }
+  .ls-lead { padding-top: 26px; padding-bottom: 40px } .ls-hook { font-size: 22px; line-height: 1.75 } .ls-listen { margin-top: 20px }
+  .ls-hint { margin-top: 22px; padding: 0 0 0 14px; border-left: 2px solid var(--cinnabar) }
+  .ls-body { padding-top: 48px } .ls-row { margin-bottom: 44px } .ls-h { text-align: left; font-size: 24px; margin-bottom: 8px; padding: 0 } .ls-text { font-size: 18px; line-height: 1.95 }
+  .ls-facts { padding-block: 0 }
+  .src { margin: 56px 0; padding: 40px 22px } .src-in { flex-direction: column; align-items: stretch; gap: 26px } .src-side { flex: none } .src-v .src-page { --col: 46px; align-self: center; max-width: 100% } .src-v blockquote { height: 372px; font-size: 25px } .src-h .src-page { flex: none; padding-left: 18px } .src-h blockquote { font-size: 23px }
+  .ls-memo { padding: 6px 22px 24px; text-align: left } .ls-memo p { font-size: 27px }
+  .ls-finish { margin-top: 24px; padding-top: 44px } .ls-finish::before { inset-inline: 22px } .ls-mount { position: static; margin: 0 0 40px; max-width: 280px } .ls-quiz h2 { margin-bottom: 20px }
+  .qz { padding-left: 30px } .qz-stem { font-size: 18px } .qz-sum { margin-left: 0 } .qz-src { font-size: 19px }
+  .ls-on { margin-top: 24px } .ls-on h2 { text-align: left; font-size: var(--t-xl); margin-bottom: 18px } .ls-on li.first b { font-size: 29px } .ls-turn { margin-top: 40px }
+  .ls-player { left: 50%; bottom: 70px; width: max-content }
+
+  .is-v { background: var(--silk-lt); padding: 34px 22px 26px }
+  .is-v .peak-paper { fill: var(--silk-lt) }
+  .is-v .wt-col { display: grid; gap: 22px } .is-v .wt-head { font-size: 24px } .is-v .wt-more { justify-self: start } .is-v .wt-head, .is-v .wt-more { margin-left: 66px }
+  .is-v .wt-kin { display: grid; gap: 14px } .is-v .wt-label, .is-v .wt-none { margin-left: 62px } .is-v .wt-label.gen2 { margin-left: 120px }
+  .is-v .wt-label { align-items: flex-start; gap: 10px } .is-v .wt-mark { width: 62px } .is-v .peak-img { height: 52px } .is-v .gen2 .wt-mark { width: 40px } .is-v .gen2 .peak-img { height: 34px } .is-v .wt-name { font-size: 20px }
+  .is-v .wt-core { display: flex; align-items: center; margin: 34px 0 28px } .is-v .wt-stem { flex: none; width: 48px; height: 84px } .is-v .wt-here { margin-left: 14px; font: 400 27px/1.3 var(--display) } .is-v .wt-here b { font-weight: 400 }
+  .is-v .wt-legend { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--ink-3) } .is-v .wt-legend span + span { margin-left: 0 }
+}
+@media (prefers-reduced-motion: reduce) { .wt-river .flow, .ls-mount .fresh .peak-line, .peak-img.fresh .hue { animation: none !important } }
+@media (min-width: 761px) and (max-width: 1160px) {
+  .ls-title, .ls-lead, .ls-row, .ls-memo, .ls-finish, .ls-on { max-width: 724px; margin-inline: auto } .is-v { padding-inline: max(22px, calc((100% - 680px) / 2)) } .src-in { max-width: 680px; margin-inline: auto } .ls-turn { margin-top: 48px }
+}
