@@ -44,6 +44,7 @@ export function Waters({ node, mastery, vertical, children }: { node: GNode; mas
   useLayoutEffect(() => {
     const el = box.current!
     const measure = () => {
+      if (!stem.current) return   // 字体加载完的回调可能晚于离开页面
       const o = el.getBoundingClientRect(), c = (e: Element) => { const r = e.getBoundingClientRect(); return { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, x: (r.left + r.right) / 2 - o.left, y: (r.top + r.bottom) / 2 - o.top } }
       const s = c(stem.current!), list: Record<string, Ribbon> = {}, k = vertical ? .5 : deep.up || deep.down ? .8 : 1
       for (const d of ['up', 'down'] as Dir[]) {

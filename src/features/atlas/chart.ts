@@ -76,7 +76,7 @@ export class Chart {
   reveal(h: Hit) { const [a, b] = h.kind === 'node' ? [h.n.start, h.n.end] : h.kind === 'person' ? [h.p.b, h.p.d] : [h.kind === 'polity' ? h.p.from : h.w.from, h.kind === 'polity' ? h.p.to : h.w.to]; const x = this.Xh(a), x1 = this.Xh(b); if (x < this.L.gut + 20 || x > this.W - (this.W < 700 ? 120 : 400)) this.goto(a < -10000 ? A0 : (astro(a) + Math.min(astro(b), astro(a) + (this.W * .5) / this.ppy)) / 2, this.ppy, 500); void x1 }
 
   private frame = (now: number) => {
-    this.raf = 0; const dt = Math.min(50, now - this.last); this.last = now; let again = false
+    this.raf = 0; const dt = Math.max(0, Math.min(50, now - this.last)); this.last = now; let again = false
     if (this.anim) {
       const { c0, c1, k0, k1, t0, ms } = this.anim, t = clamp((now - t0) / ms, 0, 1), e = t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2
       this.ppy = k0 * (k1 / k0) ** e; const w = Math.abs(k1 / k0 - 1) < .01 ? e : (1 / this.ppy - 1 / k0) / (1 / k1 - 1 / k0); this.center = c0 + (c1 - c0) * w; this.clampView(); if (t >= 1) this.anim = null; else again = true
@@ -119,7 +119,7 @@ export class Chart {
       const a = this.Xh(n.start), b = this.Xh(n.end); if (b < L.gut - 260 || a > W + 20) continue
       const li = TH.indexOf(n.thread), ri = rowOf.get(n.id)!, row = li * ROWS + ri, on = isOn(n), f = `${n.weight === 3 || on ? 600 : 450} ${fs}px ${BODY}`, w = this.tw(n.title, f), dot = b - a < 13, x = dot ? (a + n.weight + 7 + w > W && a - w - 9 > L.gut ? a - w - n.weight - 7 : a + n.weight + 7) : Math.max(a, Math.min(L.gut + 5, b - w)), bx = { a: dot ? Math.min(x, a - 7) : x - 1, b: Math.max(x + w, a) + 7 }
       const ok = on || (x < W && x + w > L.gut && gate(n.weight) && ![row, ...(rh < 15.5 ? [ri ? row - 1 : -1, ri < 2 ? row + 1 : -1] : [])].some(k => k >= 0 && lab[k].some(o => o.a < bx.b && o.b > bx.a))); if (ok) lab[row].push(bx)
-      let al = this.alpha.get(n.id) ?? 0; const to = ok ? 1 : 0; if (al !== to) { al += (to - al) * Math.min(1, dt / 90); if (Math.abs(al - to) < .03) al = to; else moving = true; this.alpha.set(n.id, al) }
+      let al = this.alpha.get(n.id) ?? 0; const to = ok ? 1 : 0; if (al !== to) { al += (to - al) * Math.max(0, Math.min(1, dt / 90)); if (Math.abs(al - to) < .03) al = to; else moving = true; this.alpha.set(n.id, al) }
       seen.push({ n, a, b, y: L.lanes[li][0] + 7 + rh * ri, dot, row, x, w, f, al, ok })
     }
     for (const s of seen) {

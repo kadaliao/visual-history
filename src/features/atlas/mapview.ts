@@ -129,7 +129,7 @@ export class MapView {
   home(): View { return this.viewFor(this.W < 700 ? [[97, 40], [123, 44], [109, 19.5], [122, 30]] : [[79, 40], [131, 47.5], [109, 19.5], [122, 30], [88, 28.5], [122, 52.5]], PROJ.china, .5) }
 
   private frame = (now: number) => {
-    this.raf = 0; const dt = Math.min(64, now - this.last); this.last = now; let again = false
+    this.raf = 0; const dt = Math.max(0, Math.min(64, now - this.last)); this.last = now; let again = false
     if (this.anim) {
       const { from, to, t0, ms, arc } = this.anim, t = clamp((now - t0) / ms, 0, 1), e = ease(t), m = (a: number, b: number) => a + (b - a) * e
       this.view = { lon0: m(from.lon0, to.lon0), p1: m(from.p1, to.p1), p2: m(from.p2, to.p2), lon: m(from.lon, to.lon), lat: m(from.lat, to.lat), k: from.k * (to.k / from.k) ** e * (1 - arc * Math.sin(Math.PI * e)) }
