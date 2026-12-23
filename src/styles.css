@@ -1,0 +1,45 @@
+/* 全站令牌与通用件。各功能的样式写在自己目录的 css 里，类名加功能前缀。 */
+:root {
+  --silk: #d8c49a; --silk-lt: #eadfc3; --silk-dk: #b89f6c;
+  --ink: #211d17; --ink-2: #4f4636; --ink-3: #75684f;
+  --azurite: #1e4e8c; --malachite: #2f7f66; --ochre: #9a5426; --cinnabar: #b5352a; --gold: #c0922f; --gold-lt: #e8c874;
+  --night: #14233f; --night-2: #1d3157;   /* 磁青纸 */
+  --display: 'KingHwa_OldSong', 'Source Han Serif CN VF', 'Songti SC', serif;
+  --body: 'Source Han Serif CN VF', 'Songti SC', serif;
+  --kai: 'LXGW WenKai', 'Kaiti SC', serif;
+  --spine: 68px;
+  --t-xs: 13px; --t-s: 15px; --t-m: 17px; --t-l: 21px; --t-xl: 30px; --t-2xl: 44px; --t-3xl: 68px;
+}
+* { box-sizing: border-box; margin: 0 }
+html { background: var(--silk); color: var(--ink); font: 450 var(--t-m)/1.85 var(--body); -webkit-font-smoothing: antialiased }
+body { min-height: 100dvh }
+button, input, select { font: inherit; color: inherit }
+button { cursor: pointer; background: none; border: 0; padding: 0 }
+a { color: inherit; text-decoration: none }
+:focus-visible { outline: 2px solid var(--cinnabar); outline-offset: 3px }
+::selection { background: var(--gold-lt) }
+.stage { margin-right: var(--spine); min-height: 100dvh; position: relative }
+.spine { position: fixed; z-index: 50; inset: 0 0 0 auto; width: var(--spine); background: var(--night); color: var(--gold-lt); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 22px 0 }
+.spine-title { font: 400 30px/1 var(--display); writing-mode: vertical-rl; letter-spacing: .12em }
+.spine-links { display: flex; flex-direction: column; gap: 6px }
+.spine-links a { writing-mode: vertical-rl; font: 400 17px/1 var(--display); letter-spacing: .2em; padding: 12px 14px; color: #a9b3c6; transition: color .2s }
+.spine-links a:hover { color: var(--gold-lt) }
+.spine-links a[aria-current] { color: var(--night); background: var(--gold-lt) }
+.spine-foot { display: grid; gap: 10px; justify-items: center; font-size: var(--t-xs); line-height: 1 }
+.spine-rank { font-family: var(--display); font-size: 16px; border: 1px solid; padding: 7px 5px; writing-mode: vertical-rl }
+.spine-foot button { color: #a9b3c6; padding: 8px }
+.loading { position: fixed; inset: 0; display: grid; place-items: center; font: 400 var(--t-xl) var(--display); color: var(--ink-3) }
+.img-missing { background: var(--silk-dk) }
+.btn { font-family: var(--display); font-size: 18px; line-height: 1; padding: 13px 22px; background: var(--ink); color: var(--silk-lt); border-radius: 2px; transition: background .2s }
+.btn:hover { background: var(--azurite) } .btn:disabled { opacity: .4; cursor: default }
+.btn.ghost { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink) } .btn.ghost:hover { background: var(--ink); color: var(--silk-lt) }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+@media (max-width: 760px) {
+  :root { --t-2xl: 34px; --t-3xl: 46px }
+  .stage { margin-right: 0; padding-bottom: 58px }
+  .spine { inset: auto 0 0 0; width: auto; height: 58px; flex-direction: row; padding: 0 }
+  .spine-title, .spine-foot { display: none }
+  .spine-links { flex-direction: row; flex: 1; gap: 0; justify-content: space-around }
+  .spine-links a { writing-mode: horizontal-tb; font-size: 15px; letter-spacing: 0; padding: 12px 8px }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important } }
