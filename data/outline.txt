@@ -137,7 +137,7 @@ ls-jingkang|靖康之变|1125|1127|war|2|ls-jin,ls-wanganshi
 ls-nansong|南宋偏安与岳飞|1127|1142|war|2|ls-jingkang
 ls-south|经济重心南移|1127|1279|eco|3|wj-jiangnan,ls-nansong,st-canal,st-anshi
 
-@yu|元|1206|1368|草原与农耕第一次被装进同一个版图|青花瓷与文人水墨
+@yu|元|1206|1368|从漠北到青藏，第一次归入同一个朝廷|青花瓷与文人水墨
 yu-genghis|成吉思汗统一蒙古|1206|1227|war|3|ls-jin
 yu-west|蒙古西征与四大汗国|1219|1260|link|2|yu-genghis
 yu-unify|忽必烈建元与统一|1260|1279|gov|3|yu-genghis,ls-nansong

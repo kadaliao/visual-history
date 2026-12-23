@@ -102,7 +102,7 @@ export function Sheet({ results, title, brief }: { results: Result[]; title: str
   const say = (x: typeof worst, nm: (k: string) => string, many: boolean) => x && many && x[1].right / x[1].total < .75 ? `${nm(x[0])}最弱，${x[1].total} 题对了 ${x[1].right} 题。` : x && many ? '没有明显的短板。' : '题还太少，看不出强弱。'
   return <section className="ex-sheet"><h2>{title}</h2>
     <div className="ex-sheet-g">
-      <div className="ex-advice"><h3>先补哪几座山</h3>{adv.length ? <><p>按上游到下游排。前因没立稳，后果就记不牢，所以从第一座补起。</p><ol>{adv.map(a => <AdviceRow key={a.id} a={a} />)}</ol></> : <p>没有答错的知识点。可以去考下一级，或者自己组一卷难题。</p>}</div>
+      <div className="ex-advice"><h3>先补哪几座山</h3>{adv.length ? <><p>按上游到下游排。前因没立稳，后果就记不牢，所以从第一座补起。</p><ol>{adv.map(a => <AdviceRow key={a.id} a={a} />)}</ol></> : <p>{results.every(r => r.right) ? '没有答错的知识点。可以去考下一级，或者自己组一卷难题。' : '没有特别薄弱的山，零星几处错题重做一遍就好。'}</p>}</div>
       {!brief && <div><h3>六个主题</h3><p>{say(worst, k => graph.threads[k as Thread], th.size > 1)}</p><ul className="ex-bars">{(Object.keys(graph.threads) as Thread[]).map(k => row(k, graph.threads[k], THREAD_COLOR[k], th.get(k)))}</ul></div>}
       {!brief && er.size > 1 && <div><h3>各个时代</h3><p>{say(worstE, k => graph.eras.find(e => e.id === k)!.name, true)}</p><ul className="ex-bars">{graph.eras.filter(e => er.has(e.id)).map(e => row(e.id, e.name, 'var(--ink-2)', er.get(e.id)))}</ul></div>}
     </div></section>
