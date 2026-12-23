@@ -31,9 +31,9 @@ export function studyPath(target: string, skip: (id: string) => boolean = () => 
   const need = new Set([...trace(target, 'up').keys()].filter(k => !skip(k))); need.add(target)
   return graph.nodes.filter(n => need.has(n.id)).sort((a, b) => a.depth - b.depth || a.start - b.start)
 }
-export const fmtYear = (y: number) => y <= -10000 ? `约${Math.round(-y / 10000)}万年前` : y < 0 ? `前${-y}` : `${y}`
+export const fmtYear = (y: number) => y < -10000 ? `约${Math.round(-y / 10000)}万年前` : y < 0 ? `前${-y}` : `${y}`
 export const fmtSpan = (n: { start: number; end: number }) =>
-  n.start === n.end ? `${fmtYear(n.start)}年` : `${fmtYear(n.start)}${n.start <= -10000 ? '' : '年'} 至 ${fmtYear(n.end)}${n.end <= -10000 ? '' : '年'}`
+  n.start === n.end ? `${fmtYear(n.start)}年` : `${fmtYear(n.start)}${n.start < -10000 ? '' : '年'} 至 ${fmtYear(n.end)}${n.end < -10000 ? '' : '年'}`
 
 const contentMods = import.meta.glob<{ default: EraContent }>('../../data/content/*.json')
 const questionMods = import.meta.glob<{ default: Question[] }>('../../data/questions/*.json')

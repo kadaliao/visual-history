@@ -1,0 +1,70 @@
+.atlas { position: relative; height: 100dvh; overflow: hidden; background: var(--silk); user-select: none; -webkit-user-select: none }
+.atlas-map { position: absolute; inset: 0; touch-action: none; cursor: grab; overflow: hidden } .atlas-map:active { cursor: grabbing } .atlas-map:focus-visible { outline-offset: -4px }
+.atlas-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.atlas-marks { position: absolute; inset: 0; pointer-events: none; isolation: isolate }
+
+.mk { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: auto; color: var(--ink); font-size: 14px; line-height: 22px; white-space: nowrap }
+.mk::before { content: ''; position: absolute; inset: -9px } .mk:is(.hot, .cap, .stop)::before { inset: -15px }
+.mk i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--silk-lt); box-shadow: 0 0 0 1.3px var(--cinnabar); opacity: .75 }
+.mk span { position: absolute; font-weight: 600; text-shadow: 0 0 2px var(--silk-lt), 0 0 2px var(--silk-lt), 0 0 4px var(--silk-lt), 1px 1px 1px var(--silk-lt), -1px -1px 1px var(--silk-lt), 1px -1px 1px var(--silk-lt), -1px 1px 1px var(--silk-lt) }
+.mk[data-side=r] span { left: 10px; top: -11px } .mk[data-side=l] span { right: 10px; top: -11px } .mk[data-side=b] span { left: 0; top: 7px; transform: translateX(-50%) } .mk[data-side=t] span { left: 0; bottom: 7px; transform: translateX(-50%) } .mk[data-side=none] span, .mk:not([data-side]) span { display: none }
+.mk:is(:hover, :focus-visible, .on) { z-index: 300 !important } .mk:is(:hover, :focus-visible)[data-side=none] span { display: block; left: 10px; top: -11px }
+.mk:focus-visible { outline: 0 } .mk:focus-visible i { outline: 2px solid var(--cinnabar); outline-offset: 4px }
+.mk.hot i { left: -5.5px; top: -5.5px; width: 11px; height: 11px; background: var(--cinnabar); box-shadow: 0 0 0 1.5px var(--silk-lt), 0 0 0 2.5px var(--cinnabar); opacity: 1 }
+.mk.cap i { left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 0; opacity: 1; background: var(--cinnabar); box-shadow: inset 0 0 0 2px var(--cinnabar), inset 0 0 0 4px var(--silk-lt), 0 0 0 1.5px var(--silk-lt) }
+.mk.cap span { font: 400 18px/22px var(--display) } .mk.cap.minor i { left: -5px; top: -5px; width: 10px; height: 10px; background: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink), inset 0 0 0 3px var(--silk-lt), 0 0 0 1px var(--silk-lt) } .mk.cap.minor span { font-size: 14px }
+.mk.on i { outline: 2px solid var(--cinnabar); outline-offset: 5px } .atlas-marks.focus .mk:not(.hot) { opacity: .5 } .atlas-marks.focus .mk:not(.hot) span { display: none }
+.mk.stop i { left: -4.5px; top: -4.5px; width: 9px; height: 9px; background: var(--silk-lt); opacity: 1; box-shadow: 0 0 0 1.5px var(--cinnabar) } .mk.stop.past i { background: var(--cinnabar) } .mk.stop.on i { display: none } .mk.stop span { font: 400 15px/22px var(--display) } .mk.stop:not(.past) span { color: var(--ink-2) } .mk.stop.on span { font-size: 19px; color: var(--cinnabar) } .mk.stop.on[data-side=r] span { left: 14px }
+
+.atlas-head { position: absolute; left: 28px; top: 22px; width: 212px; pointer-events: none } .atlas-head > * { pointer-events: auto }
+.atlas-head h1 { font: 400 40px/1.15 var(--display); white-space: nowrap; pointer-events: none; text-shadow: 0 0 6px var(--silk-lt), 0 0 12px var(--silk-lt) }
+.atlas-head > p { font: 400 18px/1.45 var(--display); color: var(--cinnabar); margin: 4px 0 0; min-height: 52px; pointer-events: none; text-shadow: 0 0 4px var(--silk-lt), 0 0 8px var(--silk-lt), 0 0 8px var(--silk-lt) }
+.atlas-menu-btn { display: none }
+.atlas-routes { margin-top: 10px; width: 196px; background: var(--silk-lt); border-top: 3px double var(--ink-2); border-bottom: 3px double var(--ink-2); padding: 10px 0 8px }
+.atlas-routes h2 { font: 400 15px/1.4 var(--display); color: var(--ink-3); padding: 0 12px 5px }
+.atlas-routes button { display: grid; width: 100%; text-align: left; padding: 5px 12px; line-height: 1.35; position: relative } .atlas-routes b { font: 400 17px/1.35 var(--display) } .atlas-routes small { font-size: 12px; color: var(--ink-3) }
+.atlas-routes button:hover { background: var(--silk) } .atlas-routes button[aria-pressed=true] { background: var(--cinnabar); color: var(--silk-lt) } .atlas-routes button[aria-pressed=true] small { color: inherit }
+.atlas-routes .live::after { content: ''; position: absolute; right: 12px; top: 13px; width: 7px; height: 7px; border-radius: 50%; background: var(--cinnabar) } .atlas-routes button[aria-pressed=true]::after { background: var(--silk-lt) }
+
+.atlas-panel { position: absolute; right: 24px; top: 22px; width: 304px; max-height: calc(100dvh - 172px); overflow-y: auto; background: var(--silk-lt); border-top: 3px double var(--ink-2); border-bottom: 3px double var(--ink-2); padding: 14px 18px 16px; font-size: 15px; line-height: 1.75; user-select: text; -webkit-user-select: text; scrollbar-width: thin; scrollbar-color: var(--silk-dk) transparent }
+.atlas-panel h2 { font: 400 23px/1.3 var(--display) } .atlas-panel-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 6px } .atlas-panel-top small { font-size: 13px; color: var(--ink-3) } .atlas-panel .x { flex: none; font-size: 13px; line-height: 1; padding: 9px 0 9px 9px; color: var(--ink-3) } .atlas-panel .x:hover { color: var(--cinnabar) } .only-m { display: none }
+.atlas-dim { color: var(--ink-3); font-size: 13.5px; line-height: 1.7 } .atlas-lead { font-weight: 550 } .atlas-cap { margin: 4px 0 8px } .atlas-cap b { color: var(--cinnabar) }
+.atlas-panel ul, .atlas-panel ol { list-style: none; padding: 0 }
+.atlas-now { margin-top: 10px !important } .atlas-now li + li { border-top: 1px solid color-mix(in srgb, var(--silk-dk) 60%, transparent) } .atlas-now button { display: grid; width: 100%; text-align: left; padding: 7px 0 7px 20px; line-height: 1.4; position: relative } .atlas-now b { font-weight: 550 } .atlas-now small { font-size: 12.5px; color: var(--ink-3) } .atlas-now button:hover b, .atlas-notes button:hover { color: var(--cinnabar) }
+.atlas-now button::before, .atlas-notes button::before { content: ''; position: absolute; left: 1px; top: 13px; width: 10px; height: 9px; clip-path: none; border: 1.4px solid var(--c); border-radius: 50% 50% 0 0 / 90% 90% 0 0 } .atlas-now .learnt::before, .atlas-notes .learnt::before { background: var(--c) }
+.atlas-notes li { margin-top: 10px } .atlas-notes button { position: relative; padding-left: 20px; text-align: left; font-weight: 600; line-height: 1.5 } .atlas-notes button::before { top: 6px } .atlas-notes p { padding-left: 20px; font-size: 14px }
+.atlas-places { margin: 10px 0 14px !important } .atlas-places li { padding: 7px 0; border-top: 1px solid color-mix(in srgb, var(--silk-dk) 60%, transparent) } .atlas-places button { text-align: left; line-height: 1.4 } .atlas-places button:hover b { text-decoration: underline; text-underline-offset: 4px } .atlas-places b { color: var(--cinnabar); font-weight: 600 } .atlas-places small { margin-left: 8px; color: var(--ink-3) } .atlas-places p { font-size: 14px; line-height: 1.65 }
+.atlas-acts { display: flex; gap: 10px; margin-top: 14px } .atlas-acts .btn { font-size: 16px; padding: 11px 18px }
+.atlas-panel.is-route { display: flex; flex-direction: column; overflow: hidden } .is-route > * { flex: none }
+.atlas-play { display: flex; align-items: center; gap: 16px; margin: 12px 0 6px; font-size: 14px } .atlas-play .btn { font-size: 16px; padding: 10px 16px } .atlas-play button:not(.btn):hover:not(:disabled) { color: var(--cinnabar) } .atlas-play button:not(.btn) { padding: 8px 0 } .atlas-play button:disabled { opacity: .4; cursor: default }
+.atlas-panel .atlas-stops { flex: 0 1 auto; min-height: 120px; overflow-y: auto; margin: 4px -8px 8px 0; padding: 4px 8px 4px 18px; scrollbar-width: thin; scrollbar-color: var(--silk-dk) transparent }
+.atlas-stops li { position: relative; padding-bottom: 7px } .atlas-stops li::before { content: ''; position: absolute; left: -14px; bottom: 0; top: 0; border-left: 1.5px dashed var(--silk-dk) } .atlas-stops li.past::before { border-left: 2px solid var(--cinnabar) }
+.atlas-stops em { display: block; font: 400 14px/1.8 var(--display); color: var(--ink-3) } .atlas-stops button { display: flex; align-items: baseline; gap: 10px; text-align: left; line-height: 1.5; position: relative; width: 100% } .atlas-stops button::before { content: ''; position: absolute; left: -18px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--silk-lt); box-shadow: inset 0 0 0 1.5px var(--cinnabar) } .atlas-stops :is(.past, .on) button::before { background: var(--cinnabar) }
+.atlas-stops b { font: 400 17px/1.5 var(--display); flex: none } .atlas-stops small { font-size: 12.5px; color: var(--ink-3) } .atlas-stops .on b { color: var(--cinnabar); font-size: 19px } .atlas-stops p { font-size: 14.5px; line-height: 1.7 } .atlas-stops p span { color: var(--ink-3) }
+.atlas-more { color: var(--cinnabar); font-weight: 600; margin-top: 6px; line-height: 1.5 } .atlas-more:hover { text-decoration: underline; text-underline-offset: 4px }
+
+.atlas-zoom { position: absolute; left: 28px; bottom: 132px; display: flex; background: var(--silk-lt); box-shadow: inset 0 0 0 1px var(--ink-2) } .atlas-zoom button { width: 36px; height: 34px; font: 400 17px/1 var(--display) } .atlas-zoom button + button { border-left: 1px solid var(--ink-2) } .atlas-zoom button:hover { background: var(--ink); color: var(--silk-lt) }
+.atlas-legal { position: absolute; left: 0; bottom: 92px; font-size: 12.5px; line-height: 1.5; padding: 4px 14px 3px 28px; background: var(--silk-lt); pointer-events: none }
+.atlas-sheet-btn { display: none }
+@media (max-width: 760px) { .atlas-legal span { display: none } }
+
+.atlas-time { position: absolute; inset: auto 0 0 0; height: 92px; background: var(--silk-lt); border-top: 3px double var(--ink-2); display: flex; align-items: stretch; padding: 0 28px 0 28px; gap: 22px }
+.atlas-run { align-self: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--cinnabar); color: var(--silk-lt); font: 400 22px/1 var(--display) } .atlas-run:hover { background: var(--ink) }
+.atlas-bar { position: relative; flex: 1; touch-action: none; cursor: ew-resize } .atlas-bar:focus-visible { outline-offset: -2px }
+.atlas-bar svg { position: absolute; left: 0; right: 0; width: 100%; top: 20px; height: 26px } .atlas-bar line { stroke: var(--ink-3); stroke-width: 1.4; vector-effect: non-scaling-stroke; opacity: .75 }
+.atlas-bar span { position: absolute; top: 46px; height: 34px; border-top: 1.5px solid var(--ink); display: grid; place-items: center; font: 400 17px/1 var(--display); color: var(--ink-3) } .atlas-bar span + span::before { content: ''; position: absolute; left: 0; top: -5px; height: 14px; border-left: 1.5px solid var(--ink) } .atlas-bar span b { font-weight: 400 } .atlas-bar .on { color: var(--cinnabar) }
+.atlas-bar .rng { position: absolute; top: 44px; height: 5px; min-width: 3px; background: var(--cinnabar) }
+.atlas-bar u { position: absolute; top: 6px; bottom: 34px; width: 0; border-left: 2px solid var(--cinnabar); pointer-events: none } .atlas-bar u::after { content: ''; position: absolute; left: -7px; bottom: -9px; width: 12px; height: 12px; background: var(--cinnabar); transform: rotate(45deg) } .atlas-bar u b { position: absolute; left: 8px; top: -4px; font: 400 17px/1.2 var(--display); color: var(--cinnabar); white-space: nowrap; background: var(--silk-lt); padding: 0 3px } .atlas-bar u b.end { left: auto; right: 8px }
+
+@media (max-width: 760px) {
+  .atlas { height: calc(100dvh - 58px) }
+  .atlas-head { left: 14px; top: 10px; right: 14px; width: auto } .atlas-head h1 { font-size: 30px } .atlas-head > p { font-size: 16px; margin: 0; max-width: 74%; min-height: 0 }
+  .atlas-menu-btn { display: block; position: absolute; right: 0; top: 2px; font: 400 17px/1 var(--display); padding: 12px 15px; background: var(--ink); color: var(--silk-lt) }
+  .atlas-routes { display: none; position: absolute; right: 0; top: 52px; margin: 0; width: 212px; z-index: 6; max-height: calc(100dvh - 210px); overflow-y: auto; background: var(--silk-lt) } .atlas-routes.open { display: block } .atlas-routes button { padding: 8px 12px }
+  .atlas-panel { display: none; right: 0; left: 0; top: auto; bottom: 78px; width: auto; max-height: 236px; padding: 12px 16px 12px; border-bottom: 0; background: var(--silk-lt) } .atlas-panel.open { display: block } .atlas-panel.is-route.open { display: flex; max-height: 268px; padding-bottom: 4px } .only-m { display: block }
+  .is-route .atlas-lead, .is-route > .atlas-dim { display: none } .atlas-play { order: 1; margin: 0; padding-top: 4px } .atlas-play .btn { padding: 9px 14px } .is-route .atlas-panel-top { margin: 0; order: -1 } .atlas-panel .atlas-stops { min-height: 90px } .atlas-more { display: none }
+  .atlas-zoom { display: none } .atlas-legal { padding: 4px 12px 2px; bottom: 78px; font-size: 11px; line-height: 1.5 } .atlas:has(.atlas-panel.open) .atlas-legal { bottom: 350px; display: none }
+  .atlas-sheet-btn { display: block; position: absolute; left: 14px; bottom: 140px; font: 400 16px/1 var(--display); padding: 12px 14px; background: var(--silk-lt); box-shadow: inset 0 0 0 1px var(--ink-2) }
+  .atlas-time { height: 78px; padding: 0 12px 0 10px; gap: 12px } .atlas-run { width: 40px; height: 40px; font-size: 19px }
+  .atlas-bar svg { top: 16px; height: 18px } .atlas-bar span { top: 34px; height: 42px; font-size: 13px; line-height: 1.1 } .atlas-bar span b { width: 1em; text-align: center } .atlas-bar u { top: 2px; bottom: 42px } .atlas-bar u b { font-size: 15px } .atlas-bar .rng { top: 32px }
+}
