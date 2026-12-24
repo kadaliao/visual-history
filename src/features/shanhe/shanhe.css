@@ -4,6 +4,8 @@
 .sh .loading { position: absolute }
 /* 题签：竖排，底下一枚主题色小印 */
 .sh-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
+/* 山名要几十片字体，等画卷展开再下载，别和山峰图抢网速 */
+.sh-labels[hidden] { display: none }
 .sh-lab { position: absolute; left: 0; top: 0; writing-mode: vertical-rl; display: flex; align-items: center; gap: 5px; font: 400 16.5px/1 var(--display); letter-spacing: .08em; color: var(--ink); opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s, color .4s; white-space: nowrap; will-change: transform
   ; text-shadow: 0 0 3px var(--silk-lt), 0 0 3px var(--silk-lt), 0 0 6px var(--silk-lt), 0 0 10px var(--silk-lt) }
 .sh-lab.on { opacity: 1; visibility: visible }

@@ -102,7 +102,7 @@ export default function Shanhe({ active = true }: { active?: boolean }) {
   const node = focus ? nodeById.get(focus)! : null, e = graph.eras[era], hot = hover && !focus ? nodeById.get(hover)! : null, cur = walk ? nodeById.get(walk.ids[walk.at])! : null, night = !!tr
   return <div ref={root} className={`sh${night ? ' night' : ''}${playing ? ' playing' : ''}${node && !walk ? ' open' : ''}`} style={active ? undefined : { display: 'none' }}>
     <canvas ref={canvas} role="img" aria-label="江山图：二百多座山沿时间排开。可以拖动，点一座山看它的前因后果。" />
-    <div className="sh-labels" ref={layer} />
+    <div className="sh-labels" ref={layer} hidden={!ready} />
     {!ready && <div className="loading">展卷中</div>}
     {playing && <><div className="sh-cues" aria-live="polite">{CUES.map((c, i) => <p key={c} className={i <= cue ? 'on' : ''}>{c}</p>)}</div><button className="sh-skip" onClick={() => scene.current?.skipIntro()}>跳过</button></>}
     {ready && !playing && <>
