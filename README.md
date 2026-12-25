@@ -61,7 +61,7 @@ pnpm dev
 
 ## 讲解录音
 
-「听讲解」播放的是预先录好的 AI 合成语音，用 [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2)（Apache 2.0）生成，音色取自 [Qwen3-TTS](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice)（Apache 2.0）的预置男声。录音在 `public/voice/<知识点>/<段>.m4a`，`src/data/voice.json` 记着每段录的是哪一版文字。改了讲解正文就要重录那一段，否则 `pnpm check` 会报错。
+「听讲解」播放的是预先录好的 AI 合成语音，用 [Qwen3-TTS](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice)（Apache 2.0）的预置女声 Serena 生成。录音在 `public/voice/<知识点>/<段>.m4a`，`src/data/voice.json` 记着每段录的是哪一版文字。改了讲解正文就要重录那一段，否则 `pnpm check` 会报错。
 
 ## 字体
 
