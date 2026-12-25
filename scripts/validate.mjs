@@ -1,6 +1,9 @@
 // 用法：node scripts/validate.mjs [时代代号…]   不带参数时检查全部
+import { createHash } from 'node:crypto'
+import { existsSync } from 'node:fs'
 import { parseOutline, readJson, ROOT, THREADS } from './outline.mjs'
 const { eras, nodes } = parseOutline(); const byId = new Map(nodes.map(n => [n.id, n]))
+const voice = readJson(`${ROOT}src/data/voice.json`) ?? {}
 const only = process.argv.slice(2); const errs = [], warns = []
 const E = (w, m) => errs.push(`✗ ${w}：${m}`), W = (w, m) => warns.push(`! ${w}：${m}`)
 const len = s => [...(s ?? '')].length
@@ -47,6 +50,15 @@ for (const e of eras) {
       if (strays(JSON.stringify(k))) E(n.id, '含占位符、Markdown 记号或坏字符')
     }
     for (const id of Object.keys(c.nodes ?? {})) if (byId.get(id)?.era !== e.id) E(e.id, `多出的知识点 ${id}`)
+  }
+  // 讲解录音：每段都要有文件，且录的就是现在这版文字（指纹前 6 位是文字的 sha1，后面是第几遍）
+  if (c && Object.keys(voice).length) for (const [id, k] of Object.entries(c.nodes ?? {})) {
+    const say = { hook: k.hook, ...Object.fromEntries((k.body ?? []).map((b, i) => ['b' + i, `${b.h}。${b.p}`])), ...(k.memo ? { memo: k.memo } : {}) }
+    if (!voice[id]) { W(id, '还没有讲解录音，页面上不显示「听讲解」'); continue }
+    for (const [key, text] of Object.entries(say)) {
+      if (!existsSync(`${ROOT}public/voice/${id}/${key}.m4a`)) E(id, `缺录音文件 ${key}`)
+      else if (voice[id][key]?.slice(0, 6) !== createHash('sha1').update(text).digest('hex').slice(0, 6)) E(id, `${key} 的文字改过，录音要重录`)
+    }
   }
   const Q = readJson(`${ROOT}data/questions/${e.id}.json`)
   if (!Q) { E(e.id, '缺 questions 文件'); continue }

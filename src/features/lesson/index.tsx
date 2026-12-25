@@ -55,8 +55,8 @@ function Page({ node }: { node: GNode }) {
   const [missing] = useState(() => node.prereqs.map(p => nodeById.get(p)!).filter(p => (mastery[p.id] ?? 0) < LEARNED).sort((a, b) => b.weight - a.weight || b.start - a.start))
   const lack = missing[0], lackWhy = lack && (c?.links?.[lack.id] || why(lack.id, node.id))
 
-  const passages = useMemo(() => c ? [{ key: 'hook', text: c.hook }, ...c.body.map((b, i) => ({ key: 'b' + i, text: `${b.h}。${b.p}` })), ...(c.memo ? [{ key: 'memo', text: c.memo }] : [])] : [], [c])
-  const voice = useNarration(passages), reading = (k: string) => voice.key === k ? ' reading' : ''
+  const passages = useMemo(() => c ? ['hook', ...c.body.map((_, i) => 'b' + i), ...(c.memo ? ['memo'] : [])] : [], [c])
+  const voice = useNarration(node.id, passages), reading = (k: string) => voice.key === k ? ' reading' : ''
   useEffect(() => { if (voice.key) document.querySelector(`[data-say="${voice.key}"]`)?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }, [voice.key])
   const woven = useMemo(() => c ? weave(c.body.map(b => b.p), c.terms ?? []) : null, [c])
 
@@ -89,9 +89,9 @@ function Page({ node }: { node: GNode }) {
     <Finish node={node} own={own} ready={!!c} questions={questions} />
     <Onward node={node} mastery={mastery} why={why} places={!!c?.places?.length} />
 
-    {voice.state !== 'idle' && <div className="ls-player" role="group" aria-label="朗读">
-      <span>{voice.state === 'paused' ? '停在' : '正在读'}{voice.key === 'hook' ? '开头' : voice.key === 'memo' ? '记忆抓手' : `「${c?.body[+(voice.key ?? 'b0').slice(1)]?.h}」`}</span>
-      {voice.state === 'playing' ? <button onClick={voice.pause}>暂停</button> : <button onClick={voice.play}>继续</button>}
+    {voice.state !== 'idle' && <div className="ls-player" role="group" aria-label="讲解录音（AI 合成语音）">
+      <span>{voice.state === 'failed' ? '录音没取到，请检查网络。停在' : voice.state === 'paused' ? '停在' : '正在读'}{voice.key === 'hook' ? '开头' : voice.key === 'memo' ? '记忆抓手' : `「${c?.body[+(voice.key ?? 'b0').slice(1)]?.h}」`}</span><small>AI 合成语音</small>
+      {voice.state === 'playing' ? <button onClick={voice.pause}>暂停</button> : <button onClick={voice.play}>{voice.state === 'failed' ? '重试' : '继续'}</button>}
       <button onClick={voice.stop}>不听了</button>
     </div>}
   </article>

@@ -59,6 +59,10 @@ pnpm dev
 - 文物图和山水插画由图像模型绘制，只作示意，形制以馆藏实物为准。
 - 舆图只画自然地理和地点，不表示疆界。海岸线用今天的样子。
 
+## 讲解录音
+
+「听讲解」播放的是预先录好的 AI 合成语音，用 [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2)（Apache 2.0）生成，音色取自 [Qwen3-TTS](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice)（Apache 2.0）的预置男声。录音在 `public/voice/<知识点>/<段>.m4a`，`src/data/voice.json` 记着每段录的是哪一版文字。改了讲解正文就要重录那一段，否则 `pnpm check` 会报错。
+
 ## 字体
 
 京华老宋、思源宋体、霞鹜文楷，来自 `@chinese-fonts` 的分片字体包，版权归各字体原作者。京华老宋（标题用）复刻旧书铅字，部分字形与现行规范不同，写字请以规范字形为准。
